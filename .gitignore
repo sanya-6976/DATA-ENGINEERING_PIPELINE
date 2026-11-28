@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment secrets
+.env
+
+# Test and tool artifacts
+.pytest_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
