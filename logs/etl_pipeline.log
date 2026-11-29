@@ -1,0 +1,302 @@
+2026-11-29 16:22:59,494 | INFO | etl_pipeline | Logging system initialized successfully.
+2026-11-29 16:22:59,494 | WARNING | etl_pipeline | This is a sample warning.
+2026-11-29 16:22:59,494 | ERROR | etl_pipeline | This is a sample error.
+2026-11-29 16:31:58,923 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-29 16:31:58,926 | INFO | etl_pipeline | Extraction completed. Records extracted: 5
+2026-11-29 16:31:58,926 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 3
+2026-11-29 16:31:58,929 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-29 16:34:09,227 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-11-29 16:34:09,229 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-11-29 16:34:18,797 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-29 16:34:18,797 | INFO | etl_pipeline | Extraction completed. Records extracted: 5
+2026-11-29 16:34:18,797 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 3
+2026-11-29 16:34:18,799 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-29 16:36:29,061 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-11-29 16:36:29,062 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-11-29 16:48:45,063 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-29 16:48:45,064 | INFO | etl_pipeline | CSV file location: data/raw /customers_test.csv
+2026-11-29 16:49:21,869 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-29 16:49:21,870 | INFO | etl_pipeline | CSV file location: data\raw \customers_test.csv
+2026-11-29 16:49:21,870 | ERROR | etl_pipeline | CSV file not found: data\raw \customers_test.csv
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\extract_csv.py", line 28, in extract_customers
+    with CSV_PATH.open(
+         ~~~~~~~~~~~~~^
+        mode="r",
+        ^^^^^^^^^
+        encoding="utf-8",
+        ^^^^^^^^^^^^^^^^^
+        newline="",
+        ^^^^^^^^^^^
+    ) as file:
+    ^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data\\raw \\customers_test.csv'
+2026-11-29 16:51:16,304 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-29 16:51:16,304 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-11-29 16:51:16,305 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-29 16:56:06,596 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-29 16:56:06,597 | INFO | etl_pipeline | CSV file location: data\raw\does_not_exist.csv
+2026-11-29 16:56:06,598 | ERROR | etl_pipeline | CSV file not found: data\raw\does_not_exist.csv
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\extract_csv.py", line 32, in extract_customers
+    with CSV_PATH.open(
+         ~~~~~~~~~~~~~^
+        mode="r",
+        ^^^^^^^^^
+        encoding="utf-8",
+        ^^^^^^^^^^^^^^^^^
+        newline="",
+        ^^^^^^^^^^^
+    ) as file:
+    ^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data\\raw\\does_not_exist.csv'
+2026-11-29 17:04:42,630 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-29 17:04:42,631 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-29 17:04:42,631 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-11-29 17:04:42,632 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-29 17:04:42,632 | INFO | etl_pipeline | Extraction completed. Records extracted: 5
+2026-11-29 17:04:42,633 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 3
+2026-11-29 17:04:42,634 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-29 17:06:52,990 | INFO | etl_pipeline | Database engine disposed.
+2026-11-29 17:06:52,992 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-11-29 17:06:52,995 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-11-29 17:25:06,949 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-29 17:25:06,949 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-29 17:25:06,950 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-11-29 17:25:06,950 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-29 17:25:06,950 | INFO | etl_pipeline | Extraction completed. Records extracted: 5
+2026-11-29 17:25:06,951 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 3
+2026-11-29 17:25:06,953 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-29 17:25:09,219 | ERROR | etl_pipeline | Database connection or operational error ocurred.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\psycopg\connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+psycopg.errors.ConnectionTimeout: connection timeout expired
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 69, in load_customers
+    with engine.begin() as connection:
+         ~~~~~~~~~~~~^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3243, in begin
+    with self.connect() as conn:
+         ~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 156, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2436, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\psycopg\connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+sqlalchemy.exc.OperationalError: (psycopg.errors.ConnectionTimeout) connection timeout expired
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-11-29 17:25:09,235 | INFO | etl_pipeline | Database engine disposed.
+2026-11-29 17:25:09,235 | ERROR | etl_pipeline | ETL pipeline failed.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\psycopg\connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+psycopg.errors.ConnectionTimeout: connection timeout expired
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 69, in load_customers
+    with engine.begin() as connection:
+         ~~~~~~~~~~~~^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3243, in begin
+    with self.connect() as conn:
+         ~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 156, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2436, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\psycopg\connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+sqlalchemy.exc.OperationalError: (psycopg.errors.ConnectionTimeout) connection timeout expired
+(Background on this error at: https://sqlalche.me/e/21/e3q8)

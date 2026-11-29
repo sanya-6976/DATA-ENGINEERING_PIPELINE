@@ -1,0 +1,4 @@
+row,customer_id,customer_name,city,signup_source,errors
+3,abc,Rohan Test,Noida,Referral,Invalid customer_id
+4,203,,Kolkata,Website,Customer name is empty
+5,204,Neha Test,,Advertisement,City is empty

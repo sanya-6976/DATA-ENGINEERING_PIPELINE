@@ -1,0 +1,6 @@
+customer_id,customer_name,city,signup_source
+201,Aarav Test,Delhi,Website
+abc,Rohan Test,Noida,Referral
+203,,Kolkata,Website
+204,Neha Test,,Advertisement
+205,Diya Test,Jaipur,Social Media
