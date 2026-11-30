@@ -300,3 +300,638 @@ Traceback (most recent call last):
     raise last_ex.with_traceback(None)
 sqlalchemy.exc.OperationalError: (psycopg.errors.ConnectionTimeout) connection timeout expired
 (Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-11-29 18:19:19,265 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-29 18:19:19,265 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 0 seconds.
+2026-11-29 18:19:19,265 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-11-29 18:19:19,266 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 0 seconds.
+2026-11-29 18:19:19,266 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-11-29 18:19:19,270 | INFO | etl_pipeline | Database operation succeeded on attempt 3.
+2026-11-29 18:20:53,485 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-29 18:21:10,676 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-29 18:21:10,677 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 0 seconds.
+2026-11-29 18:21:10,677 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-11-29 18:21:10,678 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 0 seconds.
+2026-11-29 18:21:10,678 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-11-29 18:21:10,678 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 36, in execute_with_retry
+    result = operation()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\test_retry.py", line 12, in simulated_database_operation
+    raise OperationalError(
+    ...<3 lines>...
+    )
+sqlalchemy.exc.OperationalError: (builtins.Exception) Database remians unavialable
+[SQL: SELECT 1]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-11-29 18:23:21,711 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-29 18:23:21,712 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 0 seconds.
+2026-11-29 18:23:21,712 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-11-29 18:23:21,712 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 0 seconds.
+2026-11-29 18:23:21,712 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-11-29 18:23:21,713 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 36, in execute_with_retry
+    result = operation()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\test_retry.py", line 12, in simulated_database_operation
+    raise OperationalError(
+    ...<3 lines>...
+    )
+sqlalchemy.exc.OperationalError: (builtins.Exception) Database remians unavialable
+[SQL: SELECT 1]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-11-29 18:29:21,996 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-29 18:29:21,997 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-29 18:29:21,997 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-11-29 18:29:22,001 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-29 18:29:22,002 | INFO | etl_pipeline | Extraction completed. Records extracted: 5
+2026-11-29 18:29:22,003 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 3
+2026-11-29 18:29:22,010 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-29 18:31:32,695 | INFO | etl_pipeline | Database engine disposed.
+2026-11-29 18:35:22,870 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-29 18:35:22,871 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-29 18:35:22,871 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-11-29 18:35:22,872 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-29 18:35:22,872 | INFO | etl_pipeline | Extraction completed. Records extracted: 5
+2026-11-29 18:35:22,873 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 3
+2026-11-29 18:35:22,875 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-29 18:37:33,230 | INFO | etl_pipeline | Database engine disposed.
+2026-11-29 18:42:07,301 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-29 18:42:07,302 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-29 18:42:07,302 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-11-29 18:42:07,303 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-29 18:42:07,303 | INFO | etl_pipeline | Extraction completed. Records extracted: 5
+2026-11-29 18:42:07,304 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 3
+2026-11-29 18:42:07,305 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-29 18:42:07,554 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-29 18:44:17,720 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-11-29 18:44:17,721 | INFO | etl_pipeline | Database engine disposed.
+2026-11-29 18:44:17,721 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-11-29 18:44:17,722 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-11-29 18:55:24,695 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-29 18:55:24,695 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-29 18:55:24,696 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-11-29 18:55:24,696 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-29 18:55:24,697 | INFO | etl_pipeline | Extraction completed. Records extracted: 5
+2026-11-29 18:55:24,697 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 3
+2026-11-29 18:55:24,698 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-29 18:55:24,938 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-29 18:55:25,142 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-11-29 18:55:25,144 | INFO | etl_pipeline | Database engine disposed.
+2026-11-29 18:55:25,144 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-11-29 18:55:25,145 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-11-30 12:03:47,518 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:03:47,523 | INFO | etl_pipeline | Schema validation successful.
+2026-11-30 12:05:37,421 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:05:37,422 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-11-30 12:07:52,207 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:07:52,207 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['email'].
+2026-11-30 12:13:51,372 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:13:51,372 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-11-30 12:15:41,556 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:15:41,557 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-11-30 12:16:41,049 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:16:41,050 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-11-30 12:18:11,868 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:18:11,869 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-11-30 12:18:51,868 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:18:51,868 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-11-30 12:26:04,939 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:26:04,940 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-11-30 12:26:04,940 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:26:04,940 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-11-30 12:26:04,941 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:26:04,941 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-11-30 12:26:04,941 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:26:04,941 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].
+2026-11-30 12:29:17,750 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_test.csv
+2026-11-30 12:29:17,764 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-11-30 12:29:17,765 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:29:17,765 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-11-30 12:29:26,941 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_test.csv
+2026-11-30 12:29:26,941 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-11-30 12:29:26,942 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:29:26,942 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-11-30 12:31:22,326 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_missing_column.csv
+2026-11-30 12:31:22,327 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city']
+2026-11-30 12:31:22,327 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:31:22,327 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-11-30 12:33:27,051 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_unexpected_column.csv
+2026-11-30 12:33:27,095 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source', 'phone']
+2026-11-30 12:33:27,095 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:33:27,095 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].
+2026-11-30 12:38:44,605 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-30 12:38:44,606 | ERROR | etl_pipeline | ETL pipeline failed.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 49, in load_customers
+    validate_csv_schema(CSV_PATH)
+    ^^^^^^^^^^^^^^^^^^^
+NameError: name 'validate_csv_schema' is not defined
+2026-11-30 12:40:17,645 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-30 12:40:17,646 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_test.csv
+2026-11-30 12:40:17,646 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-11-30 12:40:17,646 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:40:17,647 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-11-30 12:40:17,647 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-11-30 12:40:17,647 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 12:40:17,647 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-11-30 12:40:17,647 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-30 12:40:17,648 | INFO | etl_pipeline | Extraction completed. Records extracted: 5
+2026-11-30 12:40:17,648 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 3
+2026-11-30 12:40:17,650 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-30 12:40:20,525 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-30 12:40:25,538 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-11-30 12:40:26,540 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-11-30 12:40:31,556 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-11-30 12:40:33,557 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-11-30 12:40:38,575 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\psycopg\connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+psycopg.errors.ConnectionTimeout: connection timeout expired
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 36, in execute_with_retry
+    result = operation()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 82, in insert_records
+    with engine.begin() as connection:
+         ~~~~~~~~~~~~^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3243, in begin
+    with self.connect() as conn:
+         ~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 156, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2436, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\psycopg\connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+sqlalchemy.exc.OperationalError: (psycopg.errors.ConnectionTimeout) connection timeout expired
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-11-30 12:40:38,727 | ERROR | etl_pipeline | Database connection or operational error ocurred.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\psycopg\connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+psycopg.errors.ConnectionTimeout: connection timeout expired
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 90, in load_customers
+    inserted_count = execute_with_retry(
+        operation=insert_records,
+        max_attempts=3,
+        base_delay=1,
+    )
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 36, in execute_with_retry
+    result = operation()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 82, in insert_records
+    with engine.begin() as connection:
+         ~~~~~~~~~~~~^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3243, in begin
+    with self.connect() as conn:
+         ~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 156, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2436, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\psycopg\connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+sqlalchemy.exc.OperationalError: (psycopg.errors.ConnectionTimeout) connection timeout expired
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-11-30 12:40:38,750 | INFO | etl_pipeline | Database engine disposed.
+2026-11-30 12:40:38,751 | ERROR | etl_pipeline | ETL pipeline failed.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\psycopg\connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+psycopg.errors.ConnectionTimeout: connection timeout expired
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 90, in load_customers
+    inserted_count = execute_with_retry(
+        operation=insert_records,
+        max_attempts=3,
+        base_delay=1,
+    )
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 36, in execute_with_retry
+    result = operation()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 82, in insert_records
+    with engine.begin() as connection:
+         ~~~~~~~~~~~~^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3243, in begin
+    with self.connect() as conn:
+         ~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 156, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2436, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\.venv\Lib\site-packages\psycopg\connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+sqlalchemy.exc.OperationalError: (psycopg.errors.ConnectionTimeout) connection timeout expired
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-11-30 12:41:40,979 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-30 12:41:40,979 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_test.csv
+2026-11-30 12:41:40,980 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-11-30 12:41:40,980 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:41:40,980 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-11-30 12:41:40,981 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-11-30 12:41:40,981 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 12:41:40,981 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-11-30 12:41:40,982 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-30 12:41:40,982 | INFO | etl_pipeline | Extraction completed. Records extracted: 5
+2026-11-30 12:41:40,982 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 3
+2026-11-30 12:41:40,984 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-30 12:41:41,251 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-30 12:41:41,367 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-11-30 12:41:41,368 | INFO | etl_pipeline | Database engine disposed.
+2026-11-30 12:41:41,368 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-11-30 12:41:41,368 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-11-30 12:43:10,150 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-30 12:43:10,151 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_missing_column.csv
+2026-11-30 12:43:10,153 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city']
+2026-11-30 12:43:10,153 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 12:43:10,154 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-11-30 12:43:10,154 | ERROR | etl_pipeline | ETL pipeline failed.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 49, in load_customers
+    validate_csv_schema(CSV_PATH)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 110, in validate_csv_schema
+    return validate_schema(actual_columns)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 62, in validate_schema
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Schema mismatch. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-11-30 15:14:28,941 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 15:14:28,945 | INFO | etl_pipeline | CSV file location: data\raw\customers.csv
+2026-11-30 15:14:28,964 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-30 15:14:38,916 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 15:14:38,917 | INFO | etl_pipeline | CSV file location: data\raw\customers.csv
+2026-11-30 15:14:38,918 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-30 15:22:51,051 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 15:22:51,052 | INFO | etl_pipeline | CSV file location: data\raw\customers.csv
+2026-11-30 15:22:51,052 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-30 15:22:51,053 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 15:22:51,053 | INFO | etl_pipeline | CSV file location: data\raw\customers_with_email.csv
+2026-11-30 15:22:51,053 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-11-30 15:30:44,134 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-30 15:30:44,135 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_with_email.csv
+2026-11-30 15:30:44,136 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source', 'email']
+2026-11-30 15:30:44,137 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 15:30:44,137 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-11-30 15:30:44,137 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-11-30 15:30:44,137 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 15:30:44,137 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-11-30 15:30:44,138 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-11-30 15:30:44,138 | INFO | etl_pipeline | Extraction completed. Records extracted: 5
+2026-11-30 15:30:44,138 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 3
+2026-11-30 15:30:44,140 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-30 15:30:44,508 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-30 15:30:44,619 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-11-30 15:30:44,620 | INFO | etl_pipeline | Database engine disposed.
+2026-11-30 15:30:44,620 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-11-30 15:30:44,620 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-11-30 15:31:18,004 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-30 15:31:18,005 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_with_email.csv
+2026-11-30 15:31:18,007 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source', 'email']
+2026-11-30 15:31:18,007 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 15:31:18,007 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-11-30 15:31:18,008 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-11-30 15:31:18,008 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 15:31:18,008 | INFO | etl_pipeline | CSV file location: data\raw\customers_with_email.csv
+2026-11-30 15:31:18,009 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-11-30 15:31:18,009 | INFO | etl_pipeline | Extraction completed. Records extracted: 2
+2026-11-30 15:31:18,009 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 0
+2026-11-30 15:31:18,009 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-30 15:31:18,341 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-30 15:31:18,432 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-11-30 15:31:18,433 | INFO | etl_pipeline | Database engine disposed.
+2026-11-30 15:31:18,433 | INFO | etl_pipeline | Database loading completed. Inserted: 2
+2026-11-30 15:31:18,433 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-11-30 15:32:38,621 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 15:32:38,621 | INFO | etl_pipeline | CSV file location: data\raw\customers_with_email.csv
+2026-11-30 15:32:38,622 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-11-30 15:34:09,716 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-30 15:34:09,716 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_with_email.csv
+2026-11-30 15:34:09,717 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source', 'email']
+2026-11-30 15:34:09,717 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 15:34:09,717 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-11-30 15:34:09,717 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-11-30 15:34:09,717 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 15:34:09,717 | INFO | etl_pipeline | CSV file location: data\raw\customers_with_email.csv
+2026-11-30 15:34:09,718 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-11-30 15:34:09,718 | INFO | etl_pipeline | Extraction completed. Records extracted: 2
+2026-11-30 15:34:09,718 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 0
+2026-11-30 15:34:09,718 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-30 15:34:09,894 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-30 15:34:09,945 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-11-30 15:34:09,946 | INFO | etl_pipeline | Database engine disposed.
+2026-11-30 15:34:09,946 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-11-30 15:34:09,947 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-11-30 15:35:23,314 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-30 15:35:23,314 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_with_email.csv
+2026-11-30 15:35:23,314 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source', 'email']
+2026-11-30 15:35:23,315 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 15:35:23,315 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-11-30 15:35:23,315 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-11-30 15:35:23,315 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 15:35:23,315 | INFO | etl_pipeline | CSV file location: data\raw\customers_with_email.csv
+2026-11-30 15:35:23,316 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-11-30 15:35:23,316 | INFO | etl_pipeline | Extraction completed. Records extracted: 2
+2026-11-30 15:35:23,316 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 0
+2026-11-30 15:35:23,316 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-30 15:35:23,492 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-30 15:35:23,553 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-11-30 15:35:23,553 | INFO | etl_pipeline | Database engine disposed.
+2026-11-30 15:35:23,554 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-11-30 15:35:23,554 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-11-30 15:37:06,392 | INFO | etl_pipeline | ETL pipeline started.
+2026-11-30 15:37:06,393 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_old_format.csv
+2026-11-30 15:37:06,395 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-11-30 15:37:06,395 | INFO | etl_pipeline | Starting schema validation.
+2026-11-30 15:37:06,396 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-11-30 15:37:06,396 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-11-30 15:37:06,397 | INFO | etl_pipeline | Starting CSV extraction.
+2026-11-30 15:37:06,397 | INFO | etl_pipeline | CSV file location: data\raw\customers_old_format.csv
+2026-11-30 15:37:06,398 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-11-30 15:37:06,399 | INFO | etl_pipeline | Extraction completed. Records extracted: 2
+2026-11-30 15:37:06,399 | INFO | etl_pipeline | Validation completed. Valid: 2, Rejected: 0
+2026-11-30 15:37:06,400 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-11-30 15:37:06,680 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-11-30 15:37:06,753 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-11-30 15:37:06,754 | INFO | etl_pipeline | Database engine disposed.
+2026-11-30 15:37:06,754 | INFO | etl_pipeline | Database loading completed. Inserted: 2
+2026-11-30 15:37:06,754 | INFO | etl_pipeline | ETL pipeline completed successfully.

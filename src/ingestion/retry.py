@@ -9,7 +9,7 @@ logger = get_logger()
 def execute_with_retry(
         operation, 
         max_attempts=3, 
-        base_delays=1,
+        base_delay=1,
 ):
     """
     Execute a database operation with retry support.

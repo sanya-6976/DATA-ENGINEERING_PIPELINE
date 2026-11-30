@@ -13,6 +13,9 @@ def validate_customers(records):
 
     for row_number , record in enumerate(records , start = 2):
 
+        # Work on a copy of the original record.
+        record = dict(record)
+
         errors = []
 
         #check required columns:- 
@@ -40,12 +43,20 @@ def validate_customers(records):
              errors.append("Invalid customer_id")
 
         # alidate cusomer name 
-        if not record["customer_name"].strip():
+        if not (record.get("customer_name") or "").strip():
             errors.append("Customer name is empty")
 
         # validate city 
-        if not record["city"].strip():
+        if not (record.get("city") or "").strip():
             errors.append("City is empty")
+
+        # Step 5: Normalize optional email.
+        email = record.get("email")
+
+        if email is None or not email.strip():
+            record["email"] = None
+        else:
+            record["email"] = email.strip()
 
         # Separate valid and invalid records
         if errors:
