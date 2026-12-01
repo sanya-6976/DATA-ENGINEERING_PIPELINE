@@ -1,66 +1,44 @@
-from src.ingestion.schema_validator import validate_schema 
 
-def run_test(test_name , columns , should_pass):
-    print(f"\nRunning: {test_name}")
+import pytest
 
-    try:
-        result = validate_schema(columns)
+from src.ingestion.schema_validator import validate_schema
 
-        if should_pass and result is True:
-            print("RESULT: PASSED")
-            return True
 
-        print("RESULT: FAILED")
-        return False
-    except ValueError as error:
-        if not should_pass:
-            print("EXPECTED ERROR:", error)
-            print("RESULT: PASSED")
-            return True
+REQUIRED_COLUMNS = [
+    "customer_id",
+    "customer_name",
+    "city",
+    "signup_source",
+]
 
-        print("UNEXPECTED ERROR:", error)
-        print("RESULT: FAILED")
-        return False
 
-if __name__ == "__main__":
+def test_valid_schema_without_optional_email():
+    result = validate_schema(REQUIRED_COLUMNS)
 
-    tests = [
-        (
-            "Valid schema without optional column",
-            ["customer_id", "customer_name", "city", "signup_source"],
-            True,
-        ),
-        (
-            "Valid schema with optional email",
-            ["customer_id", "customer_name", "city", "signup_source", "email"],
-            True,
-        ),
-        (
-            "Missing required column",
-            ["customer_id", "customer_name", "city"],
-            False,
-        ),
-        (
-            "Unexpected column",
-            ["customer_id", "customer_name", "city", "signup_source", "phone"],
-            False,
-        ),
+    assert result is True
+
+
+def test_valid_schema_with_optional_email():
+    columns = REQUIRED_COLUMNS + ["email"]
+
+    result = validate_schema(columns)
+
+    assert result is True
+
+
+def test_missing_required_column():
+    columns = [
+        "customer_id",
+        "customer_name",
+        "city",
     ]
 
-    passed = 0
-
-    for test_name , columns , should_pass in tests:
-        if run_test(test_name, columns, should_pass):
-            passed += 1
-
-    print("\n========== SCHEMA TEST REPORT ==========")
-    print(f"Total tests: {len(tests)}")
-    print(f"Passed: {passed}")
-    print(f"Failed: {len(tests) - passed}")
-    print("========================================")
-
-    if passed != len(tests):
-        raise SystemExit("Schema validation tests failed.")
+    with pytest.raises(ValueError, match="Missing columns"):
+        validate_schema(columns)
 
 
+def test_unexpected_column():
+    columns = REQUIRED_COLUMNS + ["phone"]
 
+    with pytest.raises(ValueError, match="Unexpected columns"):
+        validate_schema(columns)

@@ -1,45 +1,29 @@
 
-import os
 
-from dotenv import load_dotenv
-from sqlalchemy import URL, create_engine, text
+from sqlalchemy import text
 
-# Load database credentials from the project's .env file
-load_dotenv()
+from src.database.connection import get_engine
 
-# Read configuration from environment variables
-database_url = URL.create(
-    drivername="postgresql+psycopg",
-    username=os.environ["POSTGRES_USER"],
-    password=os.environ["POSTGRES_PASSWORD"],
-    host="localhost",
-    port=int(os.getenv("POSTGRES_PORT", "5432")),
-    database=os.environ["POSTGRES_DB"],
-)
 
-# Create a SQLAlchemy engine
-engine = create_engine(
-    database_url,
-    pool_pre_ping=True,
-)
+def test_database_connection_returns_server_metadata():
+    engine = get_engine()
 
-# Connect and execute a real SQL query
-with engine.connect() as connection:
-    result = connection.execute(
-        text("""
-            SELECT
-                current_database() AS database_name,
-                current_user AS connected_user,
-                version() AS postgres_version;
-        """)
-    )
+    try:
+        with engine.connect() as connection:
+            result = connection.execute(
+                text("""
+                    SELECT
+                        current_database() AS database_name,
+                        current_user AS connected_user,
+                        version() AS postgres_version;
+                """)
+            )
 
-    row = result.mappings().one()
+            row = result.mappings().one()
 
-    print("Database connection successful!")
-    print(f"Database: {row['database_name']}")
-    print(f"User: {row['connected_user']}")
-    print(f"PostgreSQL: {row['postgres_version']}")
+            assert row["database_name"]
+            assert row["connected_user"]
+            assert "PostgreSQL" in row["postgres_version"]
 
-# Release engine resources
-engine.dispose()
+    finally:
+        engine.dispose()

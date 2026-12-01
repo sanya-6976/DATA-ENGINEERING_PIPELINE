@@ -1,15 +1,18 @@
-import time 
 
-from sqlalchemy.exc import OperationalError 
+
+import time
+
+from sqlalchemy.exc import OperationalError
 
 from src.ingestion.logger_config import get_logger
 
 logger = get_logger()
 
+
 def execute_with_retry(
-        operation, 
-        max_attempts=3, 
-        base_delay=1,
+    operation,
+    max_attempts=3,
+    base_delay=1,
 ):
     """
     Execute a database operation with retry support.
@@ -25,14 +28,16 @@ def execute_with_retry(
     Raises:
         OperationalError: If all attempts fail.
     """
-    for attempt in range(1 , max_attempts+1):
+
+    for attempt in range(1, max_attempts + 1):
 
         try:
             logger.info(
-               "Database operation attempt %s of %s.",
+                "Database operation attempt %s of %s.",
                 attempt,
-                max_attempts, 
+                max_attempts,
             )
+
             result = operation()
 
             logger.info(
@@ -41,6 +46,7 @@ def execute_with_retry(
             )
 
             return result
+
         except OperationalError:
 
             if attempt == max_attempts:

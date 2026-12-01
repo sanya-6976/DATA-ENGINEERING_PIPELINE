@@ -935,3 +935,231 @@ ValueError: Schema mismatch. Missing columns: ['signup_source']. Unexpected colu
 2026-11-30 15:37:06,754 | INFO | etl_pipeline | Database engine disposed.
 2026-11-30 15:37:06,754 | INFO | etl_pipeline | Database loading completed. Inserted: 2
 2026-11-30 15:37:06,754 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-12-01 13:46:39,851 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 13:46:39,852 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-01 13:46:39,859 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 13:46:39,860 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-01 13:46:39,860 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-01 13:46:39,860 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-01 13:46:39,860 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-01 13:46:39,860 | INFO | etl_pipeline | Database operation succeeded on attempt 3.
+2026-12-01 13:46:39,863 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 13:46:39,863 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-01 13:46:39,864 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-01 13:46:39,864 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-01 13:46:39,864 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-01 13:46:39,865 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+sqlalchemy.exc.OperationalError: (builtins.Exception) Database unavailable
+[SQL: SELECT 1]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-01 13:46:39,881 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 13:46:39,887 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 13:46:39,887 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-01 13:46:39,892 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 13:46:39,892 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-12-01 13:46:39,895 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 13:46:39,896 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-12-01 13:46:39,898 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 13:46:39,898 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].
+2026-12-01 15:15:33,019 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:15:33,021 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-01 15:15:33,024 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:15:33,024 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-01 15:15:33,024 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-01 15:15:33,025 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-01 15:15:33,025 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-01 15:15:33,025 | INFO | etl_pipeline | Database operation succeeded on attempt 3.
+2026-12-01 15:15:33,027 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:15:33,027 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-01 15:15:33,028 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-01 15:15:33,028 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-01 15:15:33,028 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-01 15:15:33,028 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+sqlalchemy.exc.OperationalError: (builtins.Exception) Database unavailable
+[SQL: SELECT 1]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-01 15:15:33,033 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:15:33,036 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:15:33,036 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-01 15:15:33,043 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:15:33,044 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-12-01 15:15:33,047 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:15:33,048 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-12-01 15:15:33,053 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:15:33,053 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].
+2026-12-01 15:20:51,545 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:20:51,546 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-01 15:20:51,548 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:20:51,548 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-01 15:20:51,549 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-01 15:20:51,549 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-01 15:20:51,549 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-01 15:20:51,549 | INFO | etl_pipeline | Database operation succeeded on attempt 3.
+2026-12-01 15:20:51,551 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:20:51,552 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-01 15:20:51,552 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-01 15:20:51,552 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-01 15:20:51,552 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-01 15:20:51,552 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+sqlalchemy.exc.OperationalError: (builtins.Exception) Database unavailable
+[SQL: SELECT 1]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-01 15:20:51,560 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:20:51,562 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:20:51,563 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-01 15:20:51,566 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:20:51,567 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-12-01 15:20:51,569 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:20:51,569 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-12-01 15:20:51,572 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:20:51,573 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].
+2026-12-01 15:33:29,837 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:33:29,838 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-01 15:33:29,843 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:33:29,843 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-01 15:33:29,844 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-01 15:33:29,844 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-01 15:33:29,845 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-01 15:33:29,846 | INFO | etl_pipeline | Database operation succeeded on attempt 3.
+2026-12-01 15:33:29,849 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:33:29,850 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-01 15:33:29,850 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-01 15:33:29,850 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-01 15:33:29,851 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-01 15:33:29,854 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+sqlalchemy.exc.OperationalError: (builtins.Exception) Database unavailable
+[SQL: SELECT 1]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-01 15:33:29,867 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-01 15:33:29,888 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:33:29,888 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-01 15:33:29,890 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:33:29,890 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-12-01 15:33:29,894 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:33:29,894 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-12-01 15:33:29,897 | INFO | etl_pipeline | Starting schema validation.
+2026-12-01 15:33:29,898 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].

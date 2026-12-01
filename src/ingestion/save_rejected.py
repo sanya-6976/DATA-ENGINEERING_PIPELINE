@@ -11,6 +11,7 @@ FIELDNAMES = [
     "customer_name",
     "city",
     "signup_source",
+    "email",
     "errors",
 ]
 
@@ -46,6 +47,7 @@ def save_rejected_records(rejected_records):
                 "customer_name": record.get("customer_name", ""),
                 "city": record.get("city", ""),
                 "signup_source": record.get("signup_source", ""),
+                "email": record.get("email", ""),
                 "errors": "; ".join(item["errors"]),
             })
 
