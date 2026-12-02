@@ -1,22 +1,18 @@
-from sqlalchemy import text
-from sqlalchemy.exc import (
-    IntegrityError, 
-    OperationalError, 
-    SQLAlchemyError,
-)
 
+import time
+import uuid
+from datetime import datetime, timezone
+
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError, OperationalError, SQLAlchemyError
 
 from src.database.connection import get_engine
-from src.ingestion.extract_csv import (
-    extract_customers,
-    CSV_PATH,
-)
+from src.ingestion.extract_csv import extract_customers, CSV_PATH
 from src.ingestion.validate_customers import validate_customers
 from src.ingestion.schema_validator import validate_csv_schema
 from src.ingestion.save_rejected import save_rejected_records
 from src.ingestion.logger_config import get_logger
 from src.ingestion.retry import execute_with_retry
-
 
 
 logger = get_logger()
@@ -27,14 +23,14 @@ INSERT_CUSTOMER = text("""
         customer_id,
         customer_name,
         city,
-        signup_source, 
+        signup_source,
         email
     )
     VALUES (
         :customer_id,
         :customer_name,
         :city,
-        :signup_source, 
+        :signup_source,
         :email
     )
     ON CONFLICT (customer_id) DO NOTHING;
@@ -42,94 +38,264 @@ INSERT_CUSTOMER = text("""
 
 
 def load_customers():
+    """Run the complete customer ETL pipeline."""
 
-    logger.info("ETL pipeline started.")
+    # Generate a unique ID for this pipeline execution.
+    run_id = f"ETL-{uuid.uuid4().hex[:12]}"
+
+    # Capture the pipeline start timestamp in UTC.
+    pipeline_start_time = datetime.now(timezone.utc).isoformat()
+
+    # Start measuring total execution duration.
+    pipeline_start = time.perf_counter()
+
+    logger.info(
+        "ETL pipeline started.",
+        extra={
+            "event": "pipeline_started",
+            "run_id": run_id,
+            "pipeline_start_time": pipeline_start_time,
+            "status": "RUNNING"
+        }
+    )
 
     try:
-
-        #STEP :VALIDATE CSV SCHEMA
+        # STEP 1: Validate CSV schema.
         validate_csv_schema(CSV_PATH)
 
-        logger.info("CSV schema validation completed successfully.")
+        logger.info(
+            "CSV schema validation completed successfully.",
+            extra={
+                "event": "schema_validation_completed",
+                "run_id": run_id
+            }
+        )
 
-        # Step 2: Extract
+        # STEP 2: Extract records from CSV.
+        extraction_start = time.perf_counter()
+
         records = extract_customers()
 
+        extraction_time = time.perf_counter() - extraction_start
+
         logger.info(
-            "Extraction completed. Records extracted: %s",
-            len(records),
+            "Extraction completed.",
+            extra={
+                "event": "extraction_completed",
+                "run_id": run_id,
+                "records_extracted": len(records),
+                "execution_time_seconds": round(extraction_time, 4)
+            }
         )
 
-        # Step 3: Validate
+        # STEP 3: Validate individual records.
+        validation_start = time.perf_counter()
+
         valid_records, rejected_records = validate_customers(records)
 
+        validation_time = time.perf_counter() - validation_start
+
         logger.info(
-            "Validation completed. Valid: %s, Rejected: %s",
-            len(valid_records),
-            len(rejected_records),
+            "Validation completed.",
+            extra={
+                "event": "validation_completed",
+                "run_id": run_id,
+                "valid_records": len(valid_records),
+                "rejected_records": len(rejected_records),
+                "execution_time_seconds": round(validation_time, 4)
+            }
         )
 
-        # Step 4: Save rejected records
+        # STEP 4: Save rejected records.
+        rejection_start = time.perf_counter()
+
         save_rejected_records(rejected_records)
 
-        logger.info("Rejected-record handling completed.")
-
-        # Step 5: Load valid records
-        engine = None
-
-        try:
-            engine = get_engine()
-
-            def insert_records():
-                with engine.begin() as connection:
-                    result = connection.execute(
-                                        INSERT_CUSTOMER,
-                                        valid_records,
-                                    )
-
-                return result.rowcount
-
-            inserted_count = execute_with_retry(
-                operation=insert_records, 
-                max_attempts=3, 
-                base_delay=1,
-            )
-
-        except OperationalError:
-            logger.exception("Database connection or operational error ocurred.")
-            raise
-
-        except IntegrityError:
-            logger.exception("A SQLAlchemy database errr occurred."
-            )
-            raise
-        except SQLAlchemyError:
-            logger.exception(
-                "A SQLAlchemy database error occurred."
-            )
-            raise
-
-        finally:
-            if engine is not None:
-                engine.dispose()
-                logger.info("Database engine disposed.")
+        rejection_time = time.perf_counter() - rejection_start
 
         logger.info(
-            "Database loading completed. Inserted: %s",
-            inserted_count,
+            "Rejected-record handling completed.",
+            extra={
+                "event": "rejected_records_saved",
+                "run_id": run_id,
+                "rejected_records": len(rejected_records),
+                "execution_time_seconds": round(rejection_time, 4)
+            }
         )
 
-        logger.info("ETL pipeline completed successfully.")
+        # STEP 5: Load valid records into PostgreSQL.
+        inserted_count = 0
+        loading_time = 0.0
 
-        print("\n========== ETL PIPELINE REPORT ==========")
-        print(f"Total extracted: {len(records)}")
-        print(f"Valid records: {len(valid_records)}")
-        print(f"Rejected records: {len(rejected_records)}")
-        print(f"Successfully inserted: {inserted_count}")
-        print("=========================================")
+        if valid_records:
+            loading_start = time.perf_counter()
+            engine = None
+
+            try:
+                engine = get_engine()
+
+                def insert_records():
+                    with engine.begin() as connection:
+                        result = connection.execute(
+                            INSERT_CUSTOMER,
+                            valid_records
+                        )
+
+                    return result.rowcount
+
+                inserted_count = execute_with_retry(
+                    operation=insert_records,
+                    max_attempts=3,
+                    base_delay=1
+                )
+
+            except OperationalError:
+                logger.exception(
+                    "Database connection or operational error occurred.",
+                    extra={
+                        "event": "database_operational_error",
+                        "run_id": run_id
+                    }
+                )
+                raise
+
+            except IntegrityError:
+                logger.exception(
+                    "Database integrity error occurred.",
+                    extra={
+                        "event": "database_integrity_error",
+                        "run_id": run_id
+                    }
+                )
+                raise
+
+            except SQLAlchemyError:
+                logger.exception(
+                    "SQLAlchemy database error occurred.",
+                    extra={
+                        "event": "database_error",
+                        "run_id": run_id
+                    }
+                )
+                raise
+
+            finally:
+                if engine is not None:
+                    engine.dispose()
+
+                    logger.info(
+                        "Database engine disposed.",
+                        extra={
+                            "event": "database_engine_disposed",
+                            "run_id": run_id
+                        }
+                    )
+
+                loading_time = time.perf_counter() - loading_start
+
+                logger.info(
+                    "Database loading stage completed.",
+                    extra={
+                        "event": "database_loading_completed",
+                        "run_id": run_id,
+                        "valid_records": len(valid_records),
+                        "inserted_records": inserted_count,
+                        "execution_time_seconds": round(loading_time, 4)
+                    }
+                )
+
+        else:
+            logger.info(
+                "No valid records available. Database loading skipped.",
+                extra={
+                    "event": "database_loading_skipped",
+                    "run_id": run_id
+                }
+            )
+
+        # STEP 6: Calculate pipeline performance metrics.
+        total_time = time.perf_counter() - pipeline_start
+
+        throughput = (
+            len(records) / total_time
+            if total_time > 0
+            else 0.0
+        )
+
+        logger.info(
+            "Pipeline performance metrics calculated.",
+            extra={
+                "event": "pipeline_metrics",
+                "run_id": run_id,
+                "records_extracted": len(records),
+                "valid_records": len(valid_records),
+                "rejected_records": len(rejected_records),
+                "inserted_records": inserted_count,
+                "extraction_time_seconds": round(extraction_time, 4),
+                "validation_time_seconds": round(validation_time, 4),
+                "rejection_time_seconds": round(rejection_time, 4),
+                "loading_time_seconds": round(loading_time, 4),
+                "total_execution_time_seconds": round(total_time, 4),
+                "throughput_records_per_second": round(throughput, 2)
+            }
+        )
+
+        # STEP 7: Report successful pipeline execution.
+        logger.info(
+            "Database loading completed. Inserted: %s",
+            inserted_count
+        )
+
+        print("\n========== ETL PIPELINE SUMMARY ==========")
+        print(f"Run ID                  : {run_id}")
+        print(f"Total records extracted : {len(records)}")
+        print(f"Valid records           : {len(valid_records)}")
+        print(f"Rejected records        : {len(rejected_records)}")
+        print(f"Records inserted        : {inserted_count}")
+        print(f"Extraction time         : {extraction_time:.4f} seconds")
+        print(f"Validation time         : {validation_time:.4f} seconds")
+        print(f"Rejection save time      : {rejection_time:.4f} seconds")
+        print(f"Database loading time   : {loading_time:.4f} seconds")
+        print(f"Total execution time    : {total_time:.4f} seconds")
+        print(f"Throughput              : {throughput:.2f} records/second")
+        print("Pipeline status         : SUCCESS")
+        print("==========================================")
+
+        # Record successful completion.
+        pipeline_end_time = datetime.now(timezone.utc).isoformat()
+
+        logger.info(
+            "ETL pipeline completed successfully.",
+            extra={
+                "event": "pipeline_completed",
+                "run_id": run_id,
+                "pipeline_start_time": pipeline_start_time,
+                "pipeline_end_time": pipeline_end_time,
+                "status": "SUCCESS",
+                "total_execution_time_seconds": round(total_time, 4)
+            }
+        )
 
     except Exception:
-        logger.exception("ETL pipeline failed.")
+        # Record failure only when an actual exception occurs.
+        pipeline_end_time = datetime.now(timezone.utc).isoformat()
+
+        logger.exception(
+            "ETL pipeline failed.",
+            extra={
+                "event": "pipeline_failed",
+                "run_id": run_id,
+                "pipeline_start_time": pipeline_start_time,
+                "pipeline_end_time": pipeline_end_time,
+                "status": "FAILED",
+                "total_execution_time_seconds": round(
+                    time.perf_counter() - pipeline_start,
+                    4
+                )
+            }
+        )
+
+        # Re-raise the original exception.
         raise
 
 
