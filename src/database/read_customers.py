@@ -1,32 +1,28 @@
-import os 
+from sqlalchemy import text
 
-from dotenv import load_dotenv
-from sqlalchemy import URL , create_engine , text 
+from src.database.connection import get_engine
 
-load_dotenv()
 
-database_url = URL.create(
-    drivername="postgresql+psycopg",
-    username=os.environ["POSTGRES_USER"],
-    password=os.environ["POSTGRES_PASSWORD"],
-    host="localhost",
-    port=int(os.getenv("POSTGRES_PORT", "5432")),
-    database=os.environ["POSTGRES_DB"],
-)
+# Create the database engine using centralized settings.
+engine = get_engine()
 
-engine = create_engine(database_url , pool_pre_ping = True)
+try:
+    # Open a database connection.
+    with engine.connect() as connection:
 
-with engine.connect() as connection:
-    result = connection.execute(
-        text("""
-SELECT customer_id, customer_name, city, signup_source
-            FROM customers
-            ORDER BY customer_id;
-""")
-    )
+        # Fetch all customers in ascending ID order.
+        result = connection.execute(
+            text("""
+                SELECT customer_id, customer_name, city, signup_source
+                FROM customers
+                ORDER BY customer_id;
+            """)
+        )
 
-    for customer in result.mappings():
-        print(dict(customer))
+        # Print each database row as a dictionary.
+        for customer in result.mappings():
+            print(dict(customer))
 
-engine.dispose()
-
+finally:
+    # Release database connection pool resources.
+    engine.dispose()
