@@ -43,6 +43,9 @@ def load_customers():
     # Generate a unique ID for this pipeline execution.
     run_id = f"ETL-{uuid.uuid4().hex[:12]}"
 
+    #initizlize the failure flag
+    failure_stage = "initialization"
+
     # Capture the pipeline start timestamp in UTC.
     pipeline_start_time = datetime.now(timezone.utc).isoformat()
 
@@ -60,6 +63,8 @@ def load_customers():
     )
 
     try:
+
+        failure_stage = "schema_validation"
         # STEP 1: Validate CSV schema.
         validate_csv_schema(CSV_PATH)
 
@@ -71,6 +76,8 @@ def load_customers():
             }
         )
 
+        failure_stage = "extraction"
+        
         # STEP 2: Extract records from CSV.
         extraction_start = time.perf_counter()
 
@@ -89,6 +96,7 @@ def load_customers():
         )
 
         # STEP 3: Validate individual records.
+        failure_stage = "record_validation"
         validation_start = time.perf_counter()
 
         valid_records, rejected_records = validate_customers(records)
@@ -107,6 +115,7 @@ def load_customers():
         )
 
         # STEP 4: Save rejected records.
+        failure_stage = "rejected_record_saving"
         rejection_start = time.perf_counter()
 
         save_rejected_records(rejected_records)
@@ -124,6 +133,7 @@ def load_customers():
         )
 
         # STEP 5: Load valid records into PostgreSQL.
+        failure_stage = "database_loading"
         inserted_count = 0
         loading_time = 0.0
 
@@ -214,6 +224,7 @@ def load_customers():
             )
 
         # STEP 6: Calculate pipeline performance metrics.
+        failure_stage = "metrics_calculation"
         total_time = time.perf_counter() - pipeline_start
 
         throughput = (
@@ -285,6 +296,7 @@ def load_customers():
             extra={
                 "event": "pipeline_failed",
                 "run_id": run_id,
+                 "failure_stage": failure_stage,
                 "pipeline_start_time": pipeline_start_time,
                 "pipeline_end_time": pipeline_end_time,
                 "status": "FAILED",

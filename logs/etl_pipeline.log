@@ -2363,3 +2363,263 @@ sqlalchemy.exc.OperationalError: (builtins.Exception) Database unavailable
 2026-12-02 15:18:12,027 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
 2026-12-02 15:18:12,029 | INFO | etl_pipeline | Starting schema validation.
 2026-12-02 15:18:12,029 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].
+2026-12-03 12:56:20,464 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 12:56:20,465 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-203\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 12:56:20,482 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 12:56:20,482 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:56:20,483 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 12:56:20,483 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 12:56:20,486 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 12:56:20,486 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-203\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 12:56:20,486 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 3
+2026-12-03 12:56:20,487 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 12:56:20,487 | INFO | etl_pipeline | Validation completed.
+2026-12-03 12:56:20,489 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 12:56:20,489 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:56:20,490 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 12:56:20,491 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 12:56:20,491 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 12:56:20,491 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 12:56:20,491 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 12:56:20,494 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-12-03 12:56:20,529 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 12:56:20,530 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-203\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 12:56:20,549 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 12:56:20,550 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:56:20,551 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 12:56:20,551 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 12:56:20,551 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 12:56:20,551 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-203\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 12:56:20,552 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-12-03 12:56:20,552 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 12:56:20,553 | INFO | etl_pipeline | Validation completed.
+2026-12-03 12:56:20,555 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 12:56:20,556 | INFO | etl_pipeline | No valid records available. Database loading skipped.
+2026-12-03 12:56:20,556 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 12:56:20,556 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-12-03 12:56:20,558 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-12-03 12:56:20,586 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 12:56:20,586 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-203\test_pipeline_stops_when_csv_s0\customers.csv
+2026-12-03 12:56:20,609 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source', 'unexpected_column']
+2026-12-03 12:56:20,609 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:56:20,610 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 12:56:20,610 | ERROR | etl_pipeline | ETL pipeline failed.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 69, in load_customers
+    validate_csv_schema(CSV_PATH)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 110, in validate_csv_schema
+    return validate_schema(actual_columns)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 62, in validate_schema
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Schema mismatch. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 12:56:20,638 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 12:56:20,638 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-203\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 12:56:20,665 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 12:56:20,666 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:56:20,666 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 12:56:20,666 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 12:56:20,666 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 12:56:20,666 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-203\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 12:56:20,667 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 1
+2026-12-03 12:56:20,667 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 12:56:20,667 | INFO | etl_pipeline | Validation completed.
+2026-12-03 12:56:20,667 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 12:56:20,667 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:56:20,667 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 12:56:20,668 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 12:56:20,668 | INFO | etl_pipeline | Database operation succeeded on attempt 2.
+2026-12-03 12:56:20,668 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 12:56:20,668 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 12:56:20,668 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 12:56:20,669 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 12:56:20,669 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-12-03 12:56:20,672 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:56:20,672 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 12:56:20,674 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:56:20,674 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 12:56:20,675 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 12:56:20,675 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 12:56:20,676 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 12:56:20,676 | INFO | etl_pipeline | Database operation succeeded on attempt 3.
+2026-12-03 12:56:20,679 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:56:20,680 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 12:56:20,680 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 12:56:20,680 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 12:56:20,680 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 12:56:20,680 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+sqlalchemy.exc.OperationalError: (builtins.Exception) Database unavailable
+[SQL: SELECT 1]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 12:56:20,687 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:56:20,717 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:56:20,717 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 12:56:20,719 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:56:20,720 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-12-03 12:56:20,722 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:56:20,722 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-12-03 12:56:20,725 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:56:20,726 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].
+2026-12-03 12:59:05,108 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 12:59:05,110 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-204\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 12:59:05,114 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 12:59:05,115 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:59:05,115 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 12:59:05,115 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 12:59:05,117 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 12:59:05,117 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-204\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 12:59:05,118 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 3
+2026-12-03 12:59:05,118 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 12:59:05,119 | INFO | etl_pipeline | Validation completed.
+2026-12-03 12:59:05,120 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 12:59:05,121 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:59:05,121 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 12:59:05,122 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 12:59:05,122 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 12:59:05,122 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 12:59:05,123 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 12:59:05,124 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-12-03 12:59:05,136 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 12:59:05,136 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-204\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 12:59:05,138 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 12:59:05,139 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:59:05,139 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 12:59:05,139 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 12:59:05,139 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 12:59:05,139 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-204\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 12:59:05,140 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-12-03 12:59:05,140 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 12:59:05,140 | INFO | etl_pipeline | Validation completed.
+2026-12-03 12:59:05,142 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 12:59:05,142 | INFO | etl_pipeline | No valid records available. Database loading skipped.
+2026-12-03 12:59:05,142 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 12:59:05,143 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-12-03 12:59:05,143 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-12-03 12:59:05,155 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 12:59:05,155 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-204\test_pipeline_stops_when_csv_s0\customers.csv
+2026-12-03 12:59:05,159 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source', 'unexpected_column']
+2026-12-03 12:59:05,159 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:59:05,159 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 12:59:05,160 | ERROR | etl_pipeline | ETL pipeline failed.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 69, in load_customers
+    validate_csv_schema(CSV_PATH)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 110, in validate_csv_schema
+    return validate_schema(actual_columns)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 62, in validate_schema
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Schema mismatch. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 12:59:05,178 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 12:59:05,179 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-204\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 12:59:05,182 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 12:59:05,183 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:59:05,183 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 12:59:05,183 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 12:59:05,183 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 12:59:05,183 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-204\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 12:59:05,184 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 1
+2026-12-03 12:59:05,184 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 12:59:05,184 | INFO | etl_pipeline | Validation completed.
+2026-12-03 12:59:05,184 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 12:59:05,184 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:59:05,184 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 12:59:05,185 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 12:59:05,185 | INFO | etl_pipeline | Database operation succeeded on attempt 2.
+2026-12-03 12:59:05,185 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 12:59:05,186 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 12:59:05,186 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 12:59:05,186 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 12:59:05,186 | INFO | etl_pipeline | ETL pipeline completed successfully.
+2026-12-03 12:59:05,189 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:59:05,190 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 12:59:05,195 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:59:05,195 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 12:59:05,196 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 12:59:05,197 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 12:59:05,197 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 12:59:05,197 | INFO | etl_pipeline | Database operation succeeded on attempt 3.
+2026-12-03 12:59:05,203 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:59:05,203 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 12:59:05,204 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 12:59:05,204 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 12:59:05,204 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 12:59:05,204 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\retry.py", line 41, in execute_with_retry
+    result = operation()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+sqlalchemy.exc.OperationalError: (builtins.Exception) Database unavailable
+[SQL: SELECT 1]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 12:59:05,225 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 12:59:05,263 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:59:05,263 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 12:59:05,268 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:59:05,268 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-12-03 12:59:05,274 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:59:05,274 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-12-03 12:59:05,279 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 12:59:05,280 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].
