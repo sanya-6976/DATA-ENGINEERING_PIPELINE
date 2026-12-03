@@ -51,7 +51,7 @@ def execute_with_retry(
 
             if attempt == max_attempts:
 
-                logger.exception(
+                logger.error(
                     "Database operation failed after %s attempts.",
                     max_attempts,
                 )

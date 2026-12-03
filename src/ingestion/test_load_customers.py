@@ -3,6 +3,8 @@
 import csv
 from unittest.mock import MagicMock, call , patch
 from sqlalchemy.exc import OperationalError
+from sqlalchemy import create_engine ,text
+from sqlalchemy.exc import IntegrityError , OperationalError
 
 import pytest
 
@@ -233,3 +235,59 @@ def test_pipeline_retries_after_temporary_database_failure(
     assert mock_sleep.call_args_list == [call(1)]
 
     engine.dispose.assert_called_once()
+
+
+def test_database_transaction_rolls_back_after_integrity_error():
+
+    # Create an isolated in-memory SQLite database.
+    engine = create_engine("sqlite:///:memory:")
+
+    try:
+        # Create a temporary customers table.
+        with engine.begin() as connection:
+            connection.execute(
+                text("""
+                    CREATE TABLE customers (
+                        customer_id INTEGER PRIMARY KEY,
+                        customer_name TEXT NOT NULL
+                    )
+                """)
+            )
+
+        # Attempt two inserts with the same primary key.
+        with pytest.raises(IntegrityError):
+
+            with engine.begin() as connection:
+
+                # First insert succeeds inside the transaction.
+                connection.execute(
+                    text("""
+                        INSERT INTO customers
+                        (customer_id, customer_name)
+                        VALUES (801, 'Aarav')
+                    """)
+                )
+
+                # Second insert violates the primary key.
+                connection.execute(
+                    text("""
+                        INSERT INTO customers
+                        (customer_id, customer_name)
+                        VALUES (801, 'Diya')
+                    """)
+                )
+
+        # Check whether the failed transaction left any records.
+        with engine.connect() as connection:
+
+            result = connection.execute(
+                text("SELECT COUNT(*) FROM customers")
+            )
+
+            customer_count = result.scalar_one()
+
+        # Both inserts must be rolled back.
+        assert customer_count == 0
+
+    finally:
+        engine.dispose()

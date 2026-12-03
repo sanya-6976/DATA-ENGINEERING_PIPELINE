@@ -1,4 +1,4 @@
-
+import csv
 import time
 import uuid
 from datetime import datetime, timezone
@@ -16,6 +16,46 @@ from src.ingestion.retry import execute_with_retry
 
 
 logger = get_logger()
+
+def classify_exception(error, failure_stage):
+    """Classify an ETL failure using its exception type and pipeline stage."""
+
+    # File-related failures.
+    if isinstance(error, FileNotFoundError):
+        return "FILE_NOT_FOUND"
+
+    if isinstance(error, PermissionError):
+        return "PERMISSION_ERROR"
+
+    if isinstance(error, UnicodeDecodeError):
+        return "ENCODING_ERROR"
+
+    if isinstance(error, csv.Error):
+        return "CSV_ERROR"
+
+    if isinstance(error, OSError):
+        return "FILESYSTEM_ERROR"
+
+    # Database-related failures.
+    if isinstance(error, IntegrityError):
+        return "DATABASE_INTEGRITY_ERROR"
+
+    if isinstance(error, OperationalError):
+        return "DATABASE_CONNECTION_ERROR"
+
+    if isinstance(error, SQLAlchemyError):
+        return "DATABASE_ERROR"
+
+    # Stage-specific failures.
+    if failure_stage == "schema_validation" and isinstance(error, ValueError):
+        return "SCHEMA_ERROR"
+
+    if failure_stage == "database_loading":
+        if isinstance(error, (KeyError, ValueError)):
+            return "CONFIGURATION_ERROR"
+
+    return "UNEXPECTED_ERROR"
+
 
 
 INSERT_CUSTOMER = text("""
@@ -160,7 +200,7 @@ def load_customers():
                 )
 
             except OperationalError:
-                logger.exception(
+                logger.error(
                     "Database connection or operational error occurred.",
                     extra={
                         "event": "database_operational_error",
@@ -170,7 +210,7 @@ def load_customers():
                 raise
 
             except IntegrityError:
-                logger.exception(
+                logger.error(
                     "Database integrity error occurred.",
                     extra={
                         "event": "database_integrity_error",
@@ -180,7 +220,7 @@ def load_customers():
                 raise
 
             except SQLAlchemyError:
-                logger.exception(
+                logger.error(
                     "SQLAlchemy database error occurred.",
                     extra={
                         "event": "database_error",
@@ -287,7 +327,11 @@ def load_customers():
             }
         )
 
-    except Exception:
+    except Exception as error:
+
+        # Identify the category of the pipeline failure.
+        failure_type = classify_exception(error, failure_stage)
+
         # Record failure only when an actual exception occurs.
         pipeline_end_time = datetime.now(timezone.utc).isoformat()
 
@@ -296,7 +340,8 @@ def load_customers():
             extra={
                 "event": "pipeline_failed",
                 "run_id": run_id,
-                 "failure_stage": failure_stage,
+                "failure_stage": failure_stage,
+                "failure_type": failure_type,
                 "pipeline_start_time": pipeline_start_time,
                 "pipeline_end_time": pipeline_end_time,
                 "status": "FAILED",
