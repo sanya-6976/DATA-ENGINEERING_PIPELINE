@@ -12,6 +12,9 @@ from src.ingestion.validate_customers import validate_customers
 from src.ingestion.schema_validator import validate_csv_schema
 from src.ingestion.save_rejected import save_rejected_records
 from src.ingestion.logger_config import get_logger
+from src.ingestion.monitoring import (monitor_pipeline_health , 
+             monitor_data_quality
+)                         
 from src.ingestion.retry import execute_with_retry
 
 
@@ -291,6 +294,31 @@ def load_customers():
             }
         )
 
+
+        # STEP 6.1: Monitor pipeline health.
+        monitoring_results = monitor_pipeline_health(
+            records_extracted=len(records),
+            valid_records=len(valid_records),
+            rejected_records=len(rejected_records),
+            inserted_records=inserted_count,
+            total_execution_time_seconds=total_time, 
+            run_id=run_id,
+        )
+
+        logger.info(
+            "Pipeline health monitoring results recorded.",
+            extra={
+                "event": "pipeline_health_results",
+                "run_id": run_id,
+                "monitoring_status": monitoring_results["status"],
+                "rejection_rate_percent": (
+                    monitoring_results["rejection_rate_percent"]
+                ),
+                "alert_count": len(monitoring_results["alerts"])
+            }
+        )
+
+
         # STEP 7: Report successful pipeline execution.
         logger.info(
             "Database loading completed. Inserted: %s",
@@ -324,6 +352,22 @@ def load_customers():
                 "pipeline_end_time": pipeline_end_time,
                 "status": "SUCCESS",
                 "total_execution_time_seconds": round(total_time, 4)
+            }
+        )
+
+                # STEP 6.2: Monitor field-level data quality.
+        data_quality_results = monitor_data_quality(
+            records=records,
+            rejected_records=rejected_records,
+            run_id=run_id
+        )
+
+        logger.info(
+            "Data quality monitoring results recorded.",
+            extra={
+                "event": "data_quality_results",
+                "run_id": run_id,
+                **data_quality_results
             }
         )
 
