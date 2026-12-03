@@ -317,6 +317,21 @@ def load_customers():
                 "alert_count": len(monitoring_results["alerts"])
             }
         )
+        # STEP 6.2: Monitor field-level data quality.
+        data_quality_results = monitor_data_quality(
+                    records=records,
+                    rejected_records=rejected_records,
+                    run_id=run_id
+                )
+        
+        logger.info(
+                    "Data quality monitoring results recorded.",
+                    extra={
+                        "event": "data_quality_results",
+                        "run_id": run_id,
+                        **data_quality_results
+                    }
+                )
 
 
         # STEP 7: Report successful pipeline execution.
@@ -343,33 +358,9 @@ def load_customers():
         # Record successful completion.
         pipeline_end_time = datetime.now(timezone.utc).isoformat()
 
-        logger.info(
-            "ETL pipeline completed successfully.",
-            extra={
-                "event": "pipeline_completed",
-                "run_id": run_id,
-                "pipeline_start_time": pipeline_start_time,
-                "pipeline_end_time": pipeline_end_time,
-                "status": "SUCCESS",
-                "total_execution_time_seconds": round(total_time, 4)
-            }
-        )
+        
 
-                # STEP 6.2: Monitor field-level data quality.
-        data_quality_results = monitor_data_quality(
-            records=records,
-            rejected_records=rejected_records,
-            run_id=run_id
-        )
-
-        logger.info(
-            "Data quality monitoring results recorded.",
-            extra={
-                "event": "data_quality_results",
-                "run_id": run_id,
-                **data_quality_results
-            }
-        )
+        
 
     except Exception as error:
 

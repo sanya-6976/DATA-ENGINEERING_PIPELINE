@@ -4055,3 +4055,716 @@ ValueError: Schema mismatch. Missing columns: []. Unexpected columns: ['unexpect
 2026-12-03 16:49:16,249 | INFO | etl_pipeline | ETL pipeline completed successfully.
 2026-12-03 16:49:16,250 | INFO | etl_pipeline | Data quality monitoring completed.
 2026-12-03 16:49:16,250 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 16:54:18,245 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 16:54:18,246 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_test.csv
+2026-12-03 16:54:18,246 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 16:54:18,246 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 16:54:18,247 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 16:54:18,247 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 16:54:18,247 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 16:54:18,247 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-12-03 16:54:18,247 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-12-03 16:54:18,248 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 16:54:18,248 | INFO | etl_pipeline | Validation completed.
+2026-12-03 16:54:18,249 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 16:54:18,411 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 16:54:18,453 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 16:54:18,454 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 16:54:18,454 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 16:54:18,454 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 16:54:18,454 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 16:54:18,454 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 16:54:18,455 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 16:54:18,455 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 16:54:18,455 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 16:54:18,455 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-12-03 17:00:15,082 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:00:15,085 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:00:15,087 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:00:15,088 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:00:15,090 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:00:15,092 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:22,247 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:22,249 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:22,250 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:22,252 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:22,254 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:22,255 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:54,743 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:54,746 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:54,748 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:54,750 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:54,752 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:54,754 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:54,755 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:54,757 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:54,760 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:01:54,765 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,678 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,680 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,682 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,683 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,685 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,686 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,688 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,689 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,690 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,694 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,740 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:02:15,740 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-214\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 17:02:15,744 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:02:15,744 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:02:15,745 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:02:15,745 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:02:15,746 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:02:15,746 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-214\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 17:02:15,747 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 3
+2026-12-03 17:02:15,747 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:02:15,747 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:02:15,748 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:02:15,748 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:02:15,749 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 17:02:15,749 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 17:02:15,749 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 17:02:15,749 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:02:15,749 | ERROR | etl_pipeline | Critical rejection rate detected: 66.67%
+2026-12-03 17:02:15,749 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:02:15,750 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:02:15,750 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,750 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:02:15,750 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 17:02:15,771 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:02:15,772 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-214\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 17:02:15,786 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:02:15,786 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:02:15,786 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:02:15,787 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:02:15,787 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:02:15,787 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-214\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 17:02:15,787 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-12-03 17:02:15,788 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:02:15,788 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:02:15,789 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:02:15,789 | INFO | etl_pipeline | No valid records available. Database loading skipped.
+2026-12-03 17:02:15,789 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:02:15,790 | ERROR | etl_pipeline | Critical rejection rate detected: 100.00%
+2026-12-03 17:02:15,790 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:02:15,790 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:02:15,790 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,790 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:02:15,790 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-12-03 17:02:15,799 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:02:15,799 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-214\test_pipeline_stops_when_csv_s0\customers.csv
+2026-12-03 17:02:15,801 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source', 'unexpected_column']
+2026-12-03 17:02:15,802 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:02:15,802 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 17:02:15,802 | ERROR | etl_pipeline | ETL pipeline failed.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 112, in load_customers
+    validate_csv_schema(CSV_PATH)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 110, in validate_csv_schema
+    return validate_schema(actual_columns)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 62, in validate_schema
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Schema mismatch. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 17:02:15,811 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:02:15,812 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-214\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 17:02:15,813 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:02:15,814 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:02:15,814 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:02:15,814 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:02:15,814 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:02:15,814 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-214\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 17:02:15,814 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 1
+2026-12-03 17:02:15,814 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:02:15,814 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:02:15,815 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:02:15,815 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:02:15,815 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:02:15,815 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:02:15,815 | INFO | etl_pipeline | Database operation succeeded on attempt 2.
+2026-12-03 17:02:15,816 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 17:02:15,816 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 17:02:15,816 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:02:15,816 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:02:15,816 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:02:15,816 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:02:15,817 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:02:15,817 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 17:02:15,856 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:02:15,858 | WARNING | etl_pipeline | High rejection rate detected: 25.00%
+2026-12-03 17:02:15,858 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:02:15,859 | WARNING | etl_pipeline | High rejection rate detected: 50.00%
+2026-12-03 17:02:15,859 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:02:15,861 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 17:02:15,861 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:02:15,863 | WARNING | etl_pipeline | No records were extracted from the input file.
+2026-12-03 17:02:15,863 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:02:15,864 | WARNING | etl_pipeline | Pipeline execution time exceeded the threshold: 35.00 seconds
+2026-12-03 17:02:15,864 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:02:15,866 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 17:02:15,866 | WARNING | etl_pipeline | Pipeline execution time exceeded the threshold: 45.00 seconds
+2026-12-03 17:02:15,866 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:02:15,868 | WARNING | etl_pipeline | High rejection rate detected: 15.00%
+2026-12-03 17:02:15,868 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:02:15,870 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:02:15,870 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 17:02:15,875 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:02:15,876 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:02:15,876 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:02:15,876 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:02:15,876 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:02:15,876 | INFO | etl_pipeline | Database operation succeeded on attempt 3.
+2026-12-03 17:02:15,879 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:02:15,879 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:02:15,879 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:02:15,879 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:02:15,879 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:02:15,879 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+2026-12-03 17:02:15,881 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:02:15,885 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:02:15,886 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:02:15,886 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:02:15,886 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:02:15,886 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:02:15,886 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+2026-12-03 17:02:15,902 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:02:15,902 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:02:15,904 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:02:15,904 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-12-03 17:02:15,906 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:02:15,906 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-12-03 17:02:15,910 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:02:15,911 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].
+2026-12-03 17:04:47,183 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:04:47,184 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:04:47,187 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:04:47,187 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:04:47,189 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:04:47,189 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:04:47,191 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:04:47,193 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:04:47,197 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:04:47,201 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:04:47,203 | WARNING | etl_pipeline | High data rejection rate detected: 30.00%
+2026-12-03 17:04:47,203 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:04:47,205 | WARNING | etl_pipeline | High data rejection rate detected: 50.00%
+2026-12-03 17:04:47,205 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:04:47,207 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:04:47,207 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:06:46,695 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:06:46,696 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:06:46,698 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:06:46,698 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:06:46,700 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:06:46,700 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:06:46,702 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:06:46,703 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:06:46,705 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:06:46,707 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:06:46,709 | WARNING | etl_pipeline | High data rejection rate detected: 30.00%
+2026-12-03 17:06:46,709 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:06:46,711 | WARNING | etl_pipeline | High data rejection rate detected: 50.00%
+2026-12-03 17:06:46,711 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:06:46,713 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:06:46,713 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:26,957 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:07:26,958 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:26,960 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:07:26,960 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:26,961 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:07:26,962 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:26,964 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:26,966 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:26,968 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:26,969 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:26,974 | WARNING | etl_pipeline | High data rejection rate detected: 30.00%
+2026-12-03 17:07:26,974 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:26,976 | WARNING | etl_pipeline | High data rejection rate detected: 50.00%
+2026-12-03 17:07:26,976 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:26,978 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:07:26,978 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:27,026 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:07:27,026 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-215\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 17:07:27,027 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:07:27,028 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:07:27,028 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:07:27,028 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:07:27,037 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:07:27,037 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-215\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 17:07:27,038 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 3
+2026-12-03 17:07:27,038 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:07:27,038 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:07:27,039 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:07:27,040 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:07:27,040 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 17:07:27,041 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 17:07:27,042 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 17:07:27,042 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:07:27,042 | ERROR | etl_pipeline | Critical rejection rate detected: 66.67%
+2026-12-03 17:07:27,042 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:27,043 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:07:27,043 | ERROR | etl_pipeline | Critical data rejection rate detected: 66.67%
+2026-12-03 17:07:27,043 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:27,044 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:07:27,044 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 17:07:27,054 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:07:27,054 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-215\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 17:07:27,057 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:07:27,057 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:07:27,057 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:07:27,057 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:07:27,057 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:07:27,057 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-215\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 17:07:27,058 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-12-03 17:07:27,058 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:07:27,058 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:07:27,059 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:07:27,059 | INFO | etl_pipeline | No valid records available. Database loading skipped.
+2026-12-03 17:07:27,059 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:07:27,059 | ERROR | etl_pipeline | Critical rejection rate detected: 100.00%
+2026-12-03 17:07:27,059 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:27,060 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:07:27,060 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:07:27,060 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:27,060 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:07:27,060 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-12-03 17:07:27,066 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:07:27,066 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-215\test_pipeline_stops_when_csv_s0\customers.csv
+2026-12-03 17:07:27,068 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source', 'unexpected_column']
+2026-12-03 17:07:27,068 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:07:27,068 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 17:07:27,069 | ERROR | etl_pipeline | ETL pipeline failed.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 112, in load_customers
+    validate_csv_schema(CSV_PATH)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 110, in validate_csv_schema
+    return validate_schema(actual_columns)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 62, in validate_schema
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Schema mismatch. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 17:07:27,079 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:07:27,079 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-215\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 17:07:27,080 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:07:27,080 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:07:27,081 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:07:27,081 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:07:27,081 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:07:27,081 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-215\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 17:07:27,081 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 1
+2026-12-03 17:07:27,082 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:07:27,082 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:07:27,082 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:07:27,082 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:07:27,083 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:07:27,084 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:07:27,084 | INFO | etl_pipeline | Database operation succeeded on attempt 2.
+2026-12-03 17:07:27,084 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 17:07:27,085 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 17:07:27,085 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:07:27,085 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:27,085 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:07:27,085 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:27,086 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:07:27,086 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 17:07:27,111 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:27,113 | WARNING | etl_pipeline | High rejection rate detected: 25.00%
+2026-12-03 17:07:27,113 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:27,115 | WARNING | etl_pipeline | High rejection rate detected: 50.00%
+2026-12-03 17:07:27,115 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:27,117 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 17:07:27,117 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:27,119 | WARNING | etl_pipeline | No records were extracted from the input file.
+2026-12-03 17:07:27,119 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:27,120 | WARNING | etl_pipeline | Pipeline execution time exceeded the threshold: 35.00 seconds
+2026-12-03 17:07:27,120 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:27,122 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 17:07:27,122 | WARNING | etl_pipeline | Pipeline execution time exceeded the threshold: 45.00 seconds
+2026-12-03 17:07:27,123 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:27,125 | WARNING | etl_pipeline | High rejection rate detected: 15.00%
+2026-12-03 17:07:27,125 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:27,127 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:07:27,128 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 17:07:27,130 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:07:27,130 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:07:27,130 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:07:27,130 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:07:27,130 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:07:27,130 | INFO | etl_pipeline | Database operation succeeded on attempt 3.
+2026-12-03 17:07:27,133 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:07:27,134 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:07:27,134 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:07:27,134 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:07:27,134 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:07:27,135 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+2026-12-03 17:07:27,137 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:07:27,139 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:07:27,139 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:07:27,140 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:07:27,140 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:07:27,140 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:07:27,140 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+2026-12-03 17:07:27,156 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:07:27,156 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:07:27,158 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:07:27,158 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-12-03 17:07:27,160 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:07:27,160 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-12-03 17:07:27,162 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:07:27,163 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].
+2026-12-03 17:07:52,351 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:07:52,352 | INFO | etl_pipeline | Reading CSV schema from: data\raw\customers_test.csv
+2026-12-03 17:07:52,352 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:07:52,352 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:07:52,353 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:07:52,353 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:07:52,353 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:07:52,353 | INFO | etl_pipeline | CSV file location: data\raw\customers_test.csv
+2026-12-03 17:07:52,353 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 5
+2026-12-03 17:07:52,354 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:07:52,354 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:07:52,355 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:07:52,545 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:07:52,590 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 17:07:52,590 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 17:07:52,591 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 17:07:52,591 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:07:52,591 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 17:07:52,591 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:07:52,592 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:07:52,592 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:07:52,592 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:07:52,592 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:07:52,593 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-12-03 17:09:54,903 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:09:54,905 | WARNING | etl_pipeline | High rejection rate detected: 25.00%
+2026-12-03 17:09:54,905 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:09:54,911 | WARNING | etl_pipeline | High rejection rate detected: 50.00%
+2026-12-03 17:09:54,912 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:09:54,914 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 17:09:54,914 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:09:54,916 | WARNING | etl_pipeline | No records were extracted from the input file.
+2026-12-03 17:09:54,916 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:09:54,918 | WARNING | etl_pipeline | Pipeline execution time exceeded the threshold: 35.00 seconds
+2026-12-03 17:09:54,918 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:09:54,920 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 17:09:54,921 | WARNING | etl_pipeline | Pipeline execution time exceeded the threshold: 45.00 seconds
+2026-12-03 17:09:54,921 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:09:54,927 | WARNING | etl_pipeline | High rejection rate detected: 15.00%
+2026-12-03 17:09:54,927 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:15,232 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:10:15,232 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:15,234 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:10:15,234 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:15,235 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:10:15,236 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:15,237 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:15,240 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:15,242 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:15,243 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:15,245 | WARNING | etl_pipeline | High data rejection rate detected: 30.00%
+2026-12-03 17:10:15,245 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:15,247 | WARNING | etl_pipeline | High data rejection rate detected: 50.00%
+2026-12-03 17:10:15,247 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:15,248 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:10:15,248 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,285 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:10:31,285 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,287 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:10:31,287 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,289 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:10:31,289 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,291 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,293 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,294 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,296 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,298 | WARNING | etl_pipeline | High data rejection rate detected: 30.00%
+2026-12-03 17:10:31,298 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,300 | WARNING | etl_pipeline | High data rejection rate detected: 50.00%
+2026-12-03 17:10:31,300 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,302 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:10:31,302 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,340 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:10:31,341 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-216\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 17:10:31,342 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:10:31,342 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:31,342 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:10:31,343 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:10:31,344 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:10:31,344 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-216\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 17:10:31,345 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 3
+2026-12-03 17:10:31,345 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:10:31,345 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:10:31,347 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:10:31,347 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:31,347 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 17:10:31,348 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 17:10:31,348 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 17:10:31,349 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:10:31,349 | ERROR | etl_pipeline | Critical rejection rate detected: 66.67%
+2026-12-03 17:10:31,349 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:31,349 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:10:31,349 | ERROR | etl_pipeline | Critical data rejection rate detected: 66.67%
+2026-12-03 17:10:31,349 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,349 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:10:31,349 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 17:10:31,356 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:10:31,356 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-216\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 17:10:31,358 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:10:31,358 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:31,358 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:10:31,358 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:10:31,358 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:10:31,358 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-216\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 17:10:31,359 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-12-03 17:10:31,359 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:10:31,359 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:10:31,360 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:10:31,360 | INFO | etl_pipeline | No valid records available. Database loading skipped.
+2026-12-03 17:10:31,360 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:10:31,360 | ERROR | etl_pipeline | Critical rejection rate detected: 100.00%
+2026-12-03 17:10:31,360 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:31,360 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:10:31,360 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:10:31,361 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,361 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:10:31,361 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-12-03 17:10:31,368 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:10:31,368 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-216\test_pipeline_stops_when_csv_s0\customers.csv
+2026-12-03 17:10:31,370 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source', 'unexpected_column']
+2026-12-03 17:10:31,370 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:31,371 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 17:10:31,371 | ERROR | etl_pipeline | ETL pipeline failed.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 112, in load_customers
+    validate_csv_schema(CSV_PATH)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 110, in validate_csv_schema
+    return validate_schema(actual_columns)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 62, in validate_schema
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Schema mismatch. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 17:10:31,379 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:10:31,379 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-216\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 17:10:31,381 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:10:31,381 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:31,381 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:10:31,381 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:10:31,381 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:10:31,381 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-216\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 17:10:31,381 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 1
+2026-12-03 17:10:31,382 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:10:31,382 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:10:31,382 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:10:31,382 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:31,383 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:10:31,383 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:10:31,383 | INFO | etl_pipeline | Database operation succeeded on attempt 2.
+2026-12-03 17:10:31,384 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 17:10:31,384 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 17:10:31,384 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:10:31,384 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:31,384 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:10:31,385 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:31,385 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:10:31,385 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 17:10:31,413 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:31,415 | WARNING | etl_pipeline | High rejection rate detected: 25.00%
+2026-12-03 17:10:31,416 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:31,419 | WARNING | etl_pipeline | High rejection rate detected: 50.00%
+2026-12-03 17:10:31,419 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:31,421 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 17:10:31,421 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:31,423 | WARNING | etl_pipeline | No records were extracted from the input file.
+2026-12-03 17:10:31,423 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:31,425 | WARNING | etl_pipeline | Pipeline execution time exceeded the threshold: 35.00 seconds
+2026-12-03 17:10:31,425 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:31,427 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 17:10:31,427 | WARNING | etl_pipeline | Pipeline execution time exceeded the threshold: 45.00 seconds
+2026-12-03 17:10:31,427 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:31,429 | WARNING | etl_pipeline | High rejection rate detected: 15.00%
+2026-12-03 17:10:31,429 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:31,430 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:31,431 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 17:10:31,433 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:31,433 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:10:31,434 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:10:31,434 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:10:31,434 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:10:31,434 | INFO | etl_pipeline | Database operation succeeded on attempt 3.
+2026-12-03 17:10:31,436 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:31,436 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:10:31,436 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:10:31,436 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:10:31,436 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:10:31,436 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+2026-12-03 17:10:31,439 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:31,441 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:31,442 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:10:31,442 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:10:31,442 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:10:31,442 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:10:31,442 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+2026-12-03 17:10:31,456 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:31,457 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:10:31,458 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:31,459 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-12-03 17:10:31,460 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:31,461 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-12-03 17:10:31,462 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:31,463 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].
+2026-12-03 17:10:51,838 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:10:51,839 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,841 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:10:51,841 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,842 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:10:51,842 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,844 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,846 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,847 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,849 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,850 | WARNING | etl_pipeline | High data rejection rate detected: 30.00%
+2026-12-03 17:10:51,850 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,853 | WARNING | etl_pipeline | High data rejection rate detected: 50.00%
+2026-12-03 17:10:51,853 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,854 | ERROR | etl_pipeline | Critical data rejection rate detected: 60.00%
+2026-12-03 17:10:51,854 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,898 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:10:51,899 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-217\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 17:10:51,902 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:10:51,902 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:51,903 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:10:51,903 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:10:51,903 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:10:51,903 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-217\test_complete_etl_pipeline_wit0\customers.csv
+2026-12-03 17:10:51,904 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 3
+2026-12-03 17:10:51,904 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:10:51,904 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:10:51,905 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:10:51,905 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:51,906 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 17:10:51,906 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 17:10:51,906 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 17:10:51,906 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:10:51,906 | ERROR | etl_pipeline | Critical rejection rate detected: 66.67%
+2026-12-03 17:10:51,906 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:51,907 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:10:51,907 | ERROR | etl_pipeline | Critical data rejection rate detected: 66.67%
+2026-12-03 17:10:51,907 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,907 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:10:51,907 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 17:10:51,920 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:10:51,921 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-217\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 17:10:51,923 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:10:51,923 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:51,923 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:10:51,923 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:10:51,923 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:10:51,923 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-217\test_pipeline_skips_database_w0\customers.csv
+2026-12-03 17:10:51,923 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 2
+2026-12-03 17:10:51,924 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:10:51,924 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:10:51,925 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:10:51,925 | INFO | etl_pipeline | No valid records available. Database loading skipped.
+2026-12-03 17:10:51,925 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:10:51,925 | ERROR | etl_pipeline | Critical rejection rate detected: 100.00%
+2026-12-03 17:10:51,926 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:51,926 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:10:51,926 | ERROR | etl_pipeline | Critical data rejection rate detected: 100.00%
+2026-12-03 17:10:51,926 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,926 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:10:51,926 | INFO | etl_pipeline | Database loading completed. Inserted: 0
+2026-12-03 17:10:51,934 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:10:51,934 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-217\test_pipeline_stops_when_csv_s0\customers.csv
+2026-12-03 17:10:51,936 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source', 'unexpected_column']
+2026-12-03 17:10:51,936 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:51,936 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 17:10:51,936 | ERROR | etl_pipeline | ETL pipeline failed.
+Traceback (most recent call last):
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\load_customers.py", line 112, in load_customers
+    validate_csv_schema(CSV_PATH)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 110, in validate_csv_schema
+    return validate_schema(actual_columns)
+  File "C:\Users\Sanya\OneDrive\Documents\data-engineering-platform\src\ingestion\schema_validator.py", line 62, in validate_schema
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Schema mismatch. Missing columns: []. Unexpected columns: ['unexpected_column'].
+2026-12-03 17:10:51,946 | INFO | etl_pipeline | ETL pipeline started.
+2026-12-03 17:10:51,947 | INFO | etl_pipeline | Reading CSV schema from: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-217\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 17:10:51,949 | INFO | etl_pipeline | CSV columns detected: ['customer_id', 'customer_name', 'city', 'signup_source']
+2026-12-03 17:10:51,949 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:51,949 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:10:51,949 | INFO | etl_pipeline | CSV schema validation completed successfully.
+2026-12-03 17:10:51,949 | INFO | etl_pipeline | Starting CSV extraction.
+2026-12-03 17:10:51,949 | INFO | etl_pipeline | CSV file location: C:\Users\Sanya\AppData\Local\Temp\pytest-of-Sanya\pytest-217\test_pipeline_retries_after_te0\customers.csv
+2026-12-03 17:10:51,950 | INFO | etl_pipeline | CSV extraction successful. Records extracted: 1
+2026-12-03 17:10:51,950 | INFO | etl_pipeline | Extraction completed.
+2026-12-03 17:10:51,950 | INFO | etl_pipeline | Validation completed.
+2026-12-03 17:10:51,951 | INFO | etl_pipeline | Rejected-record handling completed.
+2026-12-03 17:10:51,951 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:51,952 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:10:51,952 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:10:51,953 | INFO | etl_pipeline | Database operation succeeded on attempt 2.
+2026-12-03 17:10:51,953 | INFO | etl_pipeline | Database engine disposed.
+2026-12-03 17:10:51,953 | INFO | etl_pipeline | Database loading stage completed.
+2026-12-03 17:10:51,953 | INFO | etl_pipeline | Pipeline performance metrics calculated.
+2026-12-03 17:10:51,953 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:51,954 | INFO | etl_pipeline | Pipeline health monitoring results recorded.
+2026-12-03 17:10:51,954 | INFO | etl_pipeline | Data quality monitoring completed.
+2026-12-03 17:10:51,954 | INFO | etl_pipeline | Data quality monitoring results recorded.
+2026-12-03 17:10:51,954 | INFO | etl_pipeline | Database loading completed. Inserted: 1
+2026-12-03 17:10:51,981 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:51,984 | WARNING | etl_pipeline | High rejection rate detected: 25.00%
+2026-12-03 17:10:51,984 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:51,986 | WARNING | etl_pipeline | High rejection rate detected: 50.00%
+2026-12-03 17:10:51,986 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:51,988 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 17:10:51,988 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:51,990 | WARNING | etl_pipeline | No records were extracted from the input file.
+2026-12-03 17:10:51,991 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:51,993 | WARNING | etl_pipeline | Pipeline execution time exceeded the threshold: 35.00 seconds
+2026-12-03 17:10:51,993 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:51,995 | ERROR | etl_pipeline | Critical rejection rate detected: 60.00%
+2026-12-03 17:10:51,995 | WARNING | etl_pipeline | Pipeline execution time exceeded the threshold: 45.00 seconds
+2026-12-03 17:10:51,995 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:52,000 | WARNING | etl_pipeline | High rejection rate detected: 15.00%
+2026-12-03 17:10:52,000 | INFO | etl_pipeline | Pipeline health monitoring completed.
+2026-12-03 17:10:52,002 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:52,002 | INFO | etl_pipeline | Database operation succeeded on attempt 1.
+2026-12-03 17:10:52,004 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:52,004 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:10:52,004 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:10:52,004 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:10:52,004 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:10:52,005 | INFO | etl_pipeline | Database operation succeeded on attempt 3.
+2026-12-03 17:10:52,010 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:52,012 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:10:52,013 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:10:52,014 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:10:52,014 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:10:52,014 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+2026-12-03 17:10:52,021 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:52,024 | INFO | etl_pipeline | Database operation attempt 1 of 3.
+2026-12-03 17:10:52,024 | WARNING | etl_pipeline | Database operation failed on attempt 1. Retrying after 1 seconds.
+2026-12-03 17:10:52,024 | INFO | etl_pipeline | Database operation attempt 2 of 3.
+2026-12-03 17:10:52,024 | WARNING | etl_pipeline | Database operation failed on attempt 2. Retrying after 2 seconds.
+2026-12-03 17:10:52,025 | INFO | etl_pipeline | Database operation attempt 3 of 3.
+2026-12-03 17:10:52,026 | ERROR | etl_pipeline | Database operation failed after 3 attempts.
+2026-12-03 17:10:52,044 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:52,044 | INFO | etl_pipeline | Schema validation successful. Optional columns present: [].
+2026-12-03 17:10:52,048 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:52,049 | INFO | etl_pipeline | Schema validation successful. Optional columns present: ['email'].
+2026-12-03 17:10:52,050 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:52,051 | ERROR | etl_pipeline | Schema validation failed. Missing columns: ['signup_source']. Unexpected columns: [].
+2026-12-03 17:10:52,057 | INFO | etl_pipeline | Starting schema validation.
+2026-12-03 17:10:52,057 | ERROR | etl_pipeline | Schema validation failed. Missing columns: []. Unexpected columns: ['phone'].

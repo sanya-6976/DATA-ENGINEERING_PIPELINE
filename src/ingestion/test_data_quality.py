@@ -1,5 +1,6 @@
 from src.ingestion.monitoring import monitor_data_quality
 
+from unittest.mock import Mock
 
 def test_data_quality_metrics_for_sample_dataset():
 
@@ -133,3 +134,129 @@ def test_data_quality_handles_empty_dataset():
     assert result["invalid_customer_id_count"] == 0
     assert result["duplicate_customer_id_count"] == 0
     assert result["missing_optional_email_count"] == 0
+
+def test_data_quality_status_is_healthy_below_warning_threshold():
+
+    records = [{} for _ in range(10)]
+    rejected_records = [
+        {"errors": ["Invalid customer_id"]}
+    ]
+
+    result = monitor_data_quality(records, rejected_records)
+
+    assert result["rejection_rate_percent"] == 10.0
+    assert result["validity_rate_percent"] == 90.0
+    assert result["status"] == "HEALTHY"
+    assert result["alerts"] == []
+
+
+def test_data_quality_status_is_warning_above_warning_threshold():
+
+    records = [{} for _ in range(10)]
+    rejected_records = [
+        {"errors": ["Invalid customer_id"]}
+        for _ in range(3)
+    ]
+
+    result = monitor_data_quality(records, rejected_records)
+
+    assert result["rejection_rate_percent"] == 30.0
+    assert result["validity_rate_percent"] == 70.0
+    assert result["status"] == "WARNING"
+    assert len(result["alerts"]) == 1
+
+
+def test_data_quality_status_is_warning_at_error_threshold():
+
+    records = [{} for _ in range(10)]
+    rejected_records = [
+        {"errors": ["Invalid customer_id"]}
+        for _ in range(5)
+    ]
+
+    result = monitor_data_quality(records, rejected_records)
+
+    assert result["rejection_rate_percent"] == 50.0
+    assert result["status"] == "WARNING"
+
+
+def test_data_quality_status_is_error_above_error_threshold():
+
+    records = [{} for _ in range(10)]
+    rejected_records = [
+        {"errors": ["Invalid customer_id"]}
+        for _ in range(6)
+    ]
+
+    result = monitor_data_quality(records, rejected_records)
+
+    assert result["rejection_rate_percent"] == 60.0
+    assert result["validity_rate_percent"] == 40.0
+    assert result["status"] == "ERROR"
+    assert len(result["alerts"]) == 1
+def test_data_quality_warning_is_logged(monkeypatch):
+
+    mock_logger = Mock()
+
+    monkeypatch.setattr(
+        "src.ingestion.monitoring.get_logger",
+        lambda: mock_logger
+    )
+
+    records = [{} for _ in range(10)]
+
+    rejected_records = [
+        {"errors": ["Invalid customer_id"]}
+        for _ in range(3)
+    ]
+
+    result = monitor_data_quality(
+        records,
+        rejected_records,
+        run_id="TEST-WARNING-001"
+    )
+
+    mock_logger.warning.assert_called_once()
+
+    alert_details = mock_logger.warning.call_args.kwargs["extra"]
+
+    assert alert_details["event"] == "data_quality_alert"
+    assert alert_details["alert_type"] == "DATA_QUALITY_WARNING"
+    assert alert_details["rejection_rate_percent"] == 30.0
+    assert alert_details["threshold_percent"] == 20.0
+    assert alert_details["run_id"] == "TEST-WARNING-001"
+    assert result["status"] == "WARNING"
+
+
+def test_data_quality_error_is_logged(monkeypatch):
+
+    mock_logger = Mock()
+
+    monkeypatch.setattr(
+        "src.ingestion.monitoring.get_logger",
+        lambda: mock_logger
+    )
+
+    records = [{} for _ in range(10)]
+
+    rejected_records = [
+        {"errors": ["Invalid customer_id"]}
+        for _ in range(6)
+    ]
+
+    result = monitor_data_quality(
+        records,
+        rejected_records,
+        run_id="TEST-ERROR-001"
+    )
+
+    mock_logger.error.assert_called_once()
+
+    alert_details = mock_logger.error.call_args.kwargs["extra"]
+
+    assert alert_details["event"] == "data_quality_alert"
+    assert alert_details["alert_type"] == "DATA_QUALITY_ERROR"
+    assert alert_details["rejection_rate_percent"] == 60.0
+    assert alert_details["threshold_percent"] == 50.0
+    assert alert_details["run_id"] == "TEST-ERROR-001"
+    assert result["status"] == "ERROR"

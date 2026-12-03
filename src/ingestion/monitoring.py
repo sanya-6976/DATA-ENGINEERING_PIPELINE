@@ -157,7 +157,8 @@ def monitor_pipeline_health(
     return monitoring_results
 
 
-def monitor_data_quality(records, rejected_records, run_id=None):
+def monitor_data_quality(records, rejected_records,rejection_warning_percent=DEFAULT_REJECTION_WARNING_PERCENT,
+    rejection_error_percent=DEFAULT_REJECTION_ERROR_PERCENT,run_id=None):
     """
     Calculate field-level data quality metrics.
 
@@ -172,9 +173,25 @@ def monitor_data_quality(records, rejected_records, run_id=None):
 
     logger = get_logger()
 
+    total_records = len(records)
+    rejected_count = len(rejected_records)
+    valid_count = total_records - rejected_count
+
+    # Calculate validity and rejection rates safely.
+    if total_records > 0:
+        validity_rate = (valid_count / total_records) * 100
+        rejection_rate = (rejected_count / total_records) * 100
+    else:
+        validity_rate = 0.0
+        rejection_rate = 0.0
+
     # Initialize individual data quality counters.
     quality_metrics = {
-        "total_records": len(records),
+        "total_records": total_records,
+        "valid_records": valid_count,
+        "rejected_records": rejected_count,
+        "validity_rate_percent": round(validity_rate, 2),
+        "rejection_rate_percent": round(rejection_rate, 2),
         "invalid_customer_id_count": 0,
         "duplicate_customer_id_count": 0,
         "missing_customer_name_count": 0,
@@ -190,10 +207,10 @@ def monitor_data_quality(records, rejected_records, run_id=None):
 
         for error in errors:
 
-            if error == "Invalid customer_id":
-                quality_metrics["invalid_customer_id_count"] += 1
-
-            elif error == "customer_id must be positive":
+            if error in (
+                "Invalid customer_id",
+                "customer_id must be positive"
+            ):
                 quality_metrics["invalid_customer_id_count"] += 1
 
             elif error.startswith("Duplicate customer_id"):
@@ -208,6 +225,7 @@ def monitor_data_quality(records, rejected_records, run_id=None):
             elif error == "Signup source is empty":
                 quality_metrics["missing_signup_source_count"] += 1
 
+
     # Count missing optional email values across all records.
     for record in records:
 
@@ -217,6 +235,62 @@ def monitor_data_quality(records, rejected_records, run_id=None):
             isinstance(email, str) and not email.strip()
         ):
             quality_metrics["missing_optional_email_count"] += 1
+
+    
+    # Evaluate data quality using rejection thresholds.
+    quality_status = "HEALTHY"
+    quality_alerts = []
+
+    # Critical data-quality condition.
+    if rejection_rate > rejection_error_percent:
+
+        quality_status = "ERROR"
+
+        message = (
+            f"Critical data rejection rate detected: "
+            f"{rejection_rate:.2f}%"
+        )
+
+        quality_alerts.append(message)
+
+        logger.error(
+            message,
+            extra={
+                "event": "data_quality_alert",
+                "alert_type": "DATA_QUALITY_ERROR",
+                "rejection_rate_percent": round(rejection_rate, 2),
+                "threshold_percent": rejection_error_percent,
+                "run_id": run_id
+            }
+        )
+
+    # Warning data-quality condition.
+    elif rejection_rate > rejection_warning_percent:
+
+        quality_status = "WARNING"
+
+        message = (
+            f"High data rejection rate detected: "
+            f"{rejection_rate:.2f}%"
+        )
+
+        quality_alerts.append(message)
+
+        logger.warning(
+            message,
+            extra={
+                "event": "data_quality_alert",
+                "alert_type": "DATA_QUALITY_WARNING",
+                "rejection_rate_percent": round(rejection_rate, 2),
+                "threshold_percent": rejection_warning_percent,
+                "run_id": run_id
+            }
+        )
+
+    # Add quality status and alerts to the results.
+    quality_metrics["status"] = quality_status
+    quality_metrics["alerts"] = quality_alerts
+
 
     # Log the completed data quality report.
     logger.info(
@@ -229,3 +303,4 @@ def monitor_data_quality(records, rejected_records, run_id=None):
     )
 
     return quality_metrics
+
