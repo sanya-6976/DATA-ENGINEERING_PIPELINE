@@ -1,3 +1,3 @@
-customer_id,customer_name,city,signup_source,email
+docker run --rm --entrypoint python data-engineering-etl:batch20 -c "from pathlib import Path; print('Application:', Path('/app').exists()); print('Rejected directory:', Path('/app/data/rejected').exists()); print('Logs directory:', Path('/app/logs').exists())"customer_id,customer_name,city,signup_source,email
 206,Kabir Malhotra,Delhi,Website,kabir@example.com
 207,Tara Kapoor,Mumbai,Referral,tara@example.com
