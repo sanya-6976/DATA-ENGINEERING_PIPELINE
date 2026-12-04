@@ -1,35 +1,36 @@
-import os 
+from sqlalchemy import text
 
-from dotenv import load_dotenv 
-from sqlalchemy import URL , create_engine , text 
+from src.database.connection import get_engine
 
-load_dotenv()
+# Create the database engine using centralized settings.
+engine = get_engine()
 
-database_url = URL.create(
-    drivername="postgresql+psycopg",
-    username=os.environ["POSTGRES_USER"],
-    password=os.environ["POSTGRES_PASSWORD"],
-    host="localhost",
-    port=int(os.getenv("POSTGRES_PORT", "5432")),
-    database=os.environ["POSTGRES_DB"],
-)
-
-engine = create_engine(database_url , pool_pre_ping=True)
-
-update_query = text("""
-UPDATE customers 
-SET city = :city 
-WHERE customer_id = :customer_id
-""")
-
-with engine.begin() as connection: 
-    result = connection.execute(
-        update_query ,
-        {
-            "city": "New Delhi",
-            "customer_id": 1,
-        },
+try:
+    # parameterized sql query
+    update_query = text(
+        """
+        UPDATE customers
+        SET city = :city
+        WHERE customer_id = :customer_id
+        """
     )
-print(f"Updated records: {result.rowcount}")
 
-engine.dispose()
+    # Execute the update inside a transaction.
+    with engine.begin() as connection:
+        result = connection.execute(
+            update_query,
+            {
+                "city": "New Delhi",
+                "customer_id": 1,
+            },
+        )
+
+    # Capture the number of affected records.
+    updated_records = result.rowcount
+
+    # This runs after the transaction commits successfully.
+    print(f"Updated records: {updated_records}")
+
+finally:
+    # Always release database resources.
+    engine.dispose()

@@ -1,8 +1,7 @@
 import csv
-from pathlib import Path
+from src.config import settings
 
-
-REJECTED_DIR = Path("data/rejected")
+REJECTED_DIR = settings.REJECTED_DIR
 REJECTED_FILE = REJECTED_DIR / "rejected_customers.csv"
 
 FIELDNAMES = [

@@ -1,3 +1,4 @@
+
 # Python
 .venv/
 __pycache__/
@@ -5,6 +6,15 @@ __pycache__/
 
 # Environment secrets
 .env
+.env.*
+!.env.example
+!.env.development.example
+!.env.production.example
+
+# Runtime logs
+logs/
+*.log
+*.jsonl
 
 # Test and tool artifacts
 .pytest_cache/

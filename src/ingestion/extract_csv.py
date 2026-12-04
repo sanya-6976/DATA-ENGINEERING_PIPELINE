@@ -1,6 +1,5 @@
 import csv
-from pathlib import Path
-
+from src.config import settings
 from src.ingestion.logger_config import get_logger
 
 
@@ -9,7 +8,7 @@ logger = get_logger()
 
 
 # CSV file location
-CSV_PATH = Path("data/raw/customers_test.csv")
+CSV_PATH = settings.CUSTOMERS_CSV
 
 
 def extract_customers():

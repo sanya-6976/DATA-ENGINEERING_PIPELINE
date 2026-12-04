@@ -1,10 +1,13 @@
 import json
 import logging
-from pathlib import Path
+from src.config import settings
 
 
 # Create a directory for log files.
-LOG_DIR = Path("logs")
+LOG_DIR = settings.LOG_DIR
+LOG_FILE = settings.LOG_FILE
+JSON_LOG_FILE = settings.JSON_LOG_FILE
+# Ensure the logging directory exists.
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 # Existing readable log file.

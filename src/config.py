@@ -4,12 +4,45 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 
+# -------------------------
+# Project configuration
+# -------------------------
+
 # Project root directory.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-# Load environment variables from the project root.
-load_dotenv(PROJECT_ROOT / ".env")
 
+# -------------------------
+# Environment configuration
+# -------------------------
+
+# Select the application environment.
+# Development is the default environment.
+APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
+
+# Allow only supported environments.
+SUPPORTED_ENVIRONMENTS = {"development", "production"}
+
+if APP_ENV not in SUPPORTED_ENVIRONMENTS:
+    raise ValueError(
+        f"Unsupported APP_ENV: {APP_ENV!r}. "
+        "Choose 'development' or 'production'."
+    )
+
+# Load the selected environment file first.
+ENV_FILE = PROJECT_ROOT / f".env.{APP_ENV}"
+
+load_dotenv(ENV_FILE, override=False)
+
+# Use the root .env as a fallback only in development.
+# Production must use its own environment configuration.
+if APP_ENV == "development":
+    load_dotenv(PROJECT_ROOT / ".env", override=False)
+
+
+# -------------------------
+# Configuration helpers
+# -------------------------
 
 def read_integer_setting(name, default):
     """Read an environment variable and ensure it is an integer."""
@@ -24,10 +57,21 @@ def read_integer_setting(name, default):
         ) from error
 
 
+# -------------------------
+# Application settings
+# -------------------------
+
 class Settings:
     """Centralized application configuration."""
 
     PROJECT_ROOT = PROJECT_ROOT
+
+    # -------------------------
+    # Environment configuration
+    # -------------------------
+
+    APP_ENV = APP_ENV
+    ENV_FILE = ENV_FILE
 
     # -------------------------
     # Database configuration
@@ -64,9 +108,18 @@ class Settings:
     LOG_FILE = LOG_DIR / "etl_pipeline.log"
     JSON_LOG_FILE = LOG_DIR / "etl_pipeline.jsonl"
 
+    # -------------------------
+    # Configuration validation
+    # -------------------------
+
     @classmethod
     def validate(cls):
         """Validate configuration values."""
+
+        if cls.APP_ENV not in SUPPORTED_ENVIRONMENTS:
+            raise ValueError(
+                f"Unsupported APP_ENV: {cls.APP_ENV!r}."
+            )
 
         if not cls.POSTGRES_HOST:
             raise ValueError("POSTGRES_HOST cannot be empty.")
@@ -105,6 +158,29 @@ class Settings:
                 + ", ".join(missing_settings)
             )
 
+        # Production must never use template placeholder credentials.
+        if cls.APP_ENV == "production":
+            placeholder_values = {
+                "POSTGRES_DB": "replace_with_production_database",
+                "POSTGRES_USER": "replace_with_production_user",
+                "POSTGRES_PASSWORD": "replace_with_secure_production_password",
+            }
 
-# Shared settings instance.
+            placeholder_settings = [
+                name
+                for name, placeholder in placeholder_values.items()
+                if getattr(cls, name).strip() == placeholder
+            ]
+
+            if placeholder_settings:
+                raise ValueError(
+                    "Production settings contain placeholder values: "
+                    + ", ".join(placeholder_settings)
+                )
+
+
+# -------------------------
+# Shared settings instance
+# -------------------------
+
 settings = Settings()

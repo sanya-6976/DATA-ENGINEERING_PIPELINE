@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS customers (
 customer_id INTEGER PRIMARY KEY , 
 customer_name VARCHAR(100) NOT NULL , 
 city VARCHAR(100) , 
-signup_source VARCHAR(50)
+signup_source VARCHAR(50),
+email VARCHAR(255)
 );
 """)
 
