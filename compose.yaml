@@ -22,5 +22,50 @@ services:
       retries: 5
       start_period: 10s
 
+  etl:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: data-engineering-etl:batch20
+    restart: "no"
+
+    init: true
+
+        # Limit resources used by the ETL container.
+    mem_limit: 1g
+    mem_reservation: 256m
+    cpus: 1.0
+
+    read_only: true
+
+    # Remove unnecessary Linux capabilities.
+    cap_drop:
+      - ALL
+
+    # Prevent processes from gaining additional privileges.
+    security_opt:
+      - no-new-privileges:true
+
+
+    tmpfs:
+      - /tmp
+
+    env_file:
+      - .env
+
+    environment:
+      APP_ENV: development
+      POSTGRES_HOST: postgres
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./data/rejected:/app/data/rejected
+      - ./logs:/app/logs
+
 volumes:
   postgres_data:

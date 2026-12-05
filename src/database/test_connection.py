@@ -26,4 +26,5 @@ def test_database_connection_returns_server_metadata():
             assert "PostgreSQL" in row["postgres_version"]
 
     finally:
-        engine.dispose()
+        if engine is not None:
+           engine.dispose()

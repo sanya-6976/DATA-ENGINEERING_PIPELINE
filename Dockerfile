@@ -1,3 +1,4 @@
+
 FROM python:3.13-slim
 
 # Keep Python output visible in Docker logs.
@@ -16,8 +17,22 @@ RUN pip install --no-cache-dir --upgrade pip \
 # Copy application source code.
 COPY src/ ./src/
 
-# Create directories required by the application.
-RUN mkdir -p /app/data/rejected /app/logs
+# Create a dedicated, unprivileged application user.
+# UID/GID 10001 provide a predictable container identity.
+RUN groupadd --gid 10001 etl \
+    && useradd \
+        --uid 10001 \
+        --gid etl \
+        --no-create-home \
+        --shell /usr/sbin/nologin \
+        etl
+
+# Create required directories and grant the application user access.
+RUN mkdir -p /app/data/rejected /app/logs \
+    && chown -R etl:etl /app/data/rejected /app/logs
+
+# Run the ETL application without root privileges.
+USER etl
 
 # Run the ETL pipeline when the container starts.
 CMD ["python", "-m", "src.ingestion.load_customers"]

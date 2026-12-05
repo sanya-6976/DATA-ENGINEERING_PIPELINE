@@ -161,6 +161,7 @@ class Settings:
         # Production must never use template placeholder credentials.
         if cls.APP_ENV == "production":
             placeholder_values = {
+                "POSTGRES_HOST": "replace_with_production_host",
                 "POSTGRES_DB": "replace_with_production_database",
                 "POSTGRES_USER": "replace_with_production_user",
                 "POSTGRES_PASSWORD": "replace_with_secure_production_password",

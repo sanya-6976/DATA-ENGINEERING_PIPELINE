@@ -108,3 +108,25 @@ def test_production_placeholder_credentials_are_rejected(
         match="placeholder values",
     ):
         Settings.validate_database_settings()
+
+def test_production_placeholder_host_is_rejected(monkeypatch):
+    # Simulate production environment.
+    monkeypatch.setattr(Settings, "APP_ENV", "production")
+
+    # Supply valid dummy credentials.
+    monkeypatch.setattr(Settings, "POSTGRES_DB", "test_database")
+    monkeypatch.setattr(Settings, "POSTGRES_USER", "test_user")
+    monkeypatch.setattr(Settings, "POSTGRES_PASSWORD", "test_password")
+
+    # Set the production host template placeholder.
+    monkeypatch.setattr(
+        Settings,
+        "POSTGRES_HOST",
+        "replace_with_production_host",
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="placeholder values",
+    ):
+        Settings.validate_database_settings()
