@@ -358,6 +358,25 @@ def load_customers():
         # Record successful completion.
         pipeline_end_time = datetime.now(timezone.utc).isoformat()
 
+        logger.info(
+            "ETL pipeline completed successfully.",
+            extra={
+                "event": "pipeline_completed",
+                "run_id": run_id,
+                "pipeline_start_time": pipeline_start_time,
+                "pipeline_end_time": pipeline_end_time,
+                "status": "SUCCESS",
+                "records_extracted": len(records),
+                "valid_records": len(valid_records),
+                "rejected_records": len(rejected_records),
+                "inserted_records": inserted_count,
+                "total_execution_time_seconds": round(
+                    time.perf_counter() - pipeline_start,
+                    4
+                )
+            }
+        )
+
         
 
         
