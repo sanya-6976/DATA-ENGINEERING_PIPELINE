@@ -1,0 +1,101 @@
+customer_id,customer_name,city,signup_source,email
+1001,Aarav Sharma,Delhi,Website,aarav.sharma@example.com
+1002,Aarav Verma,Mumbai,Referral,aarav.verma@example.com
+1003,Aarav Gupta,Bengaluru,Social Media,
+1004,Aarav Mehta,Hyderabad,Mobile App,aarav.mehta@example.com
+1005,Aarav Malhotra,Pune,Advertisement,aarav.malhotra@example.com
+1006,Aarav Kapoor,Chennai,Website,
+1007,Aarav Singh,Kolkata,Referral,aarav.singh@example.com
+1008,Aarav Iyer,Jaipur,Social Media,aarav.iyer@example.com
+1009,Aarav Reddy,Lucknow,Mobile App,
+1010,Vivaan Sharma,Noida,Advertisement,vivaan.sharma@example.com
+1011,Vivaan Verma,Delhi,Website,vivaan.verma@example.com
+1012,Vivaan Gupta,Mumbai,Referral,
+1013,Vivaan Mehta,Bengaluru,Social Media,vivaan.mehta@example.com
+1014,Vivaan Malhotra,Hyderabad,Mobile App,vivaan.malhotra@example.com
+1015,Vivaan Kapoor,Pune,Advertisement,
+1016,Vivaan Singh,Chennai,Website,vivaan.singh@example.com
+1017,Vivaan Iyer,Kolkata,Referral,vivaan.iyer@example.com
+1018,Vivaan Reddy,Jaipur,Social Media,
+1019,Aditya Sharma,Lucknow,Mobile App,aditya.sharma@example.com
+1020,Aditya Verma,Noida,Advertisement,aditya.verma@example.com
+1021,Aditya Gupta,Delhi,Website,
+1022,Aditya Mehta,Mumbai,Referral,aditya.mehta@example.com
+1023,Aditya Malhotra,Bengaluru,Social Media,aditya.malhotra@example.com
+1024,Aditya Kapoor,Hyderabad,Mobile App,
+1025,Aditya Singh,Pune,Advertisement,aditya.singh@example.com
+1026,Aditya Iyer,Chennai,Website,aditya.iyer@example.com
+1027,Aditya Reddy,Kolkata,Referral,
+1028,Arjun Sharma,Jaipur,Social Media,arjun.sharma@example.com
+1029,Arjun Verma,Lucknow,Mobile App,arjun.verma@example.com
+1030,Arjun Gupta,Noida,Advertisement,
+1031,Arjun Mehta,Delhi,Website,arjun.mehta@example.com
+1032,Arjun Malhotra,Mumbai,Referral,arjun.malhotra@example.com
+1033,Arjun Kapoor,Bengaluru,Social Media,
+1034,Arjun Singh,Hyderabad,Mobile App,arjun.singh@example.com
+1035,Arjun Iyer,Pune,Advertisement,arjun.iyer@example.com
+1036,Arjun Reddy,Chennai,Website,
+1037,Ishaan Sharma,Kolkata,Referral,ishaan.sharma@example.com
+1038,Ishaan Verma,Jaipur,Social Media,ishaan.verma@example.com
+1039,Ishaan Gupta,Lucknow,Mobile App,
+1040,Ishaan Mehta,Noida,Advertisement,ishaan.mehta@example.com
+1041,Ishaan Malhotra,Delhi,Website,ishaan.malhotra@example.com
+1042,Ishaan Kapoor,Mumbai,Referral,
+1043,Ishaan Singh,Bengaluru,Social Media,ishaan.singh@example.com
+1044,Ishaan Iyer,Hyderabad,Mobile App,ishaan.iyer@example.com
+1045,Ishaan Reddy,Pune,Advertisement,
+1046,Reyansh Sharma,Chennai,Website,reyansh.sharma@example.com
+1047,Reyansh Verma,Kolkata,Referral,reyansh.verma@example.com
+1048,Reyansh Gupta,Jaipur,Social Media,
+1049,Reyansh Mehta,Lucknow,Mobile App,reyansh.mehta@example.com
+1050,Reyansh Malhotra,Noida,Advertisement,reyansh.malhotra@example.com
+1051,Reyansh Kapoor,Delhi,Website,
+1052,Reyansh Singh,Mumbai,Referral,reyansh.singh@example.com
+1053,Reyansh Iyer,Bengaluru,Social Media,reyansh.iyer@example.com
+1054,Reyansh Reddy,Hyderabad,Mobile App,
+1055,Kabir Sharma,Pune,Advertisement,kabir.sharma@example.com
+1056,Kabir Verma,Chennai,Website,kabir.verma@example.com
+1057,Kabir Gupta,Kolkata,Referral,
+1058,Kabir Mehta,Jaipur,Social Media,kabir.mehta@example.com
+1059,Kabir Malhotra,Lucknow,Mobile App,kabir.malhotra@example.com
+1060,Kabir Kapoor,Noida,Advertisement,
+1061,Kabir Singh,Delhi,Website,kabir.singh@example.com
+1062,Kabir Iyer,Mumbai,Referral,kabir.iyer@example.com
+1063,Kabir Reddy,Bengaluru,Social Media,
+1064,Rohan Sharma,Hyderabad,Mobile App,rohan.sharma@example.com
+1065,Rohan Verma,Pune,Advertisement,rohan.verma@example.com
+1066,Rohan Gupta,Chennai,Website,
+1067,Rohan Mehta,Kolkata,Referral,rohan.mehta@example.com
+1068,Rohan Malhotra,Jaipur,Social Media,rohan.malhotra@example.com
+1069,Rohan Kapoor,Lucknow,Mobile App,
+1070,Rohan Singh,Noida,Advertisement,rohan.singh@example.com
+1071,Rohan Iyer,Delhi,Website,rohan.iyer@example.com
+1072,Rohan Reddy,Mumbai,Referral,
+1073,Krishna Sharma,Bengaluru,Social Media,krishna.sharma@example.com
+1074,Krishna Verma,Hyderabad,Mobile App,krishna.verma@example.com
+1075,Krishna Gupta,Pune,Advertisement,
+1076,Krishna Mehta,Chennai,Website,krishna.mehta@example.com
+1077,Krishna Malhotra,Kolkata,Referral,krishna.malhotra@example.com
+1078,Krishna Kapoor,Jaipur,Social Media,
+1079,Krishna Singh,Lucknow,Mobile App,krishna.singh@example.com
+1080,Krishna Iyer,Noida,Advertisement,krishna.iyer@example.com
+1081,Krishna Reddy,Delhi,Website,
+1082,Dev Sharma,Mumbai,Referral,dev.sharma@example.com
+1083,Dev Verma,Bengaluru,Social Media,dev.verma@example.com
+1084,Dev Gupta,Hyderabad,Mobile App,
+1085,Dev Mehta,Pune,Advertisement,dev.mehta@example.com
+1086,Dev Malhotra,Chennai,Website,dev.malhotra@example.com
+1087,Dev Kapoor,Kolkata,Referral,
+1088,Dev Singh,Jaipur,Social Media,dev.singh@example.com
+1089,Dev Iyer,Lucknow,Mobile App,dev.iyer@example.com
+1090,Dev Reddy,Noida,Advertisement,
+1091,,Delhi,Website,test1@example.com
+1092,Test User,,Referral,test2@example.com
+1093,Test User,Pune,,test3@example.com
+not-a-number,Test User,Mumbai,Website,test4@example.com
+0,Test User,Delhi,Website,test5@example.com
+-5,Test User,Noida,Referral,test6@example.com
+1001,Duplicate User,Jaipur,Website,duplicate@example.com
+1098,   ,Delhi,Website,test8@example.com
+1099,Test User,  ,Referral,test9@example.com
+1100,Test User,Pune,   ,test10@example.com

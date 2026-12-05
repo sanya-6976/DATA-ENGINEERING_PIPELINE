@@ -120,3 +120,4 @@ if __name__ == "__main__":
 
     for record in rejected:
         print(record)
+Get-Content .\data\raw\customers_with_email.csv -TotalCount 3
