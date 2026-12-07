@@ -260,3 +260,91 @@ def test_data_quality_error_is_logged(monkeypatch):
     assert alert_details["threshold_percent"] == 50.0
     assert alert_details["run_id"] == "TEST-ERROR-001"
     assert result["status"] == "ERROR"
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    "records, rejected_records",
+    [
+        ([{}], [{}, {}]),
+        ([], [{}]),
+    ],
+)
+def test_data_quality_rejects_more_rejections_than_records(
+    records,
+    rejected_records,
+):
+    with pytest.raises(ValueError):
+        monitor_data_quality(records, rejected_records)
+
+
+@pytest.mark.parametrize(
+    "records, rejected_records",
+    [
+        ([None], []),
+        ([{}], [None]),
+    ],
+)
+def test_data_quality_rejects_non_dictionary_records(
+    records,
+    rejected_records,
+):
+    with pytest.raises(ValueError):
+        monitor_data_quality(records, rejected_records)
+
+
+@pytest.mark.parametrize(
+    "errors",
+    [
+        "Invalid customer_id",
+        None,
+        123,
+        {"error": "Invalid customer_id"},
+        [123],
+        [None],
+    ],
+)
+def test_data_quality_rejects_malformed_validation_errors(errors):
+    with pytest.raises(ValueError):
+        monitor_data_quality(
+            [{}],
+            [{"errors": errors}],
+        )
+
+
+@pytest.mark.parametrize(
+    "parameter_name, parameter_value",
+    [
+        ("rejection_warning_percent", -1),
+        ("rejection_warning_percent", 101),
+        ("rejection_warning_percent", True),
+        ("rejection_warning_percent", float("nan")),
+        ("rejection_warning_percent", float("inf")),
+        ("rejection_error_percent", -1),
+        ("rejection_error_percent", 101),
+        ("rejection_error_percent", True),
+        ("rejection_error_percent", float("nan")),
+        ("rejection_error_percent", float("inf")),
+    ],
+)
+def test_data_quality_rejects_invalid_thresholds(
+    parameter_name,
+    parameter_value,
+):
+    with pytest.raises(ValueError):
+        monitor_data_quality(
+            [{}],
+            [],
+            **{parameter_name: parameter_value},
+        )
+
+
+def test_data_quality_rejects_warning_threshold_above_error_threshold():
+    with pytest.raises(ValueError):
+        monitor_data_quality(
+            [{}],
+            [],
+            rejection_warning_percent=60,
+            rejection_error_percent=50,
+        )

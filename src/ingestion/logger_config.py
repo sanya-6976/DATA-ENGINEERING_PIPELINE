@@ -1,3 +1,4 @@
+
 import json
 import logging
 from datetime import datetime, timezone
@@ -5,22 +6,13 @@ from datetime import datetime, timezone
 from src.config import settings
 
 
-# Create a directory for log files.
+# Use the logging paths defined in the application settings.
 LOG_DIR = settings.LOG_DIR
 LOG_FILE = settings.LOG_FILE
 JSON_LOG_FILE = settings.JSON_LOG_FILE
-# Ensure the logging directory exists.
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-
-# Existing readable log file.
-LOG_FILE = LOG_DIR / "etl_pipeline.log"
-
-# New structured log file.
-JSON_LOG_FILE = LOG_DIR / "etl_pipeline.jsonl"
 
 
 # Identify standard Python logging fields.
-# We will exclude these when collecting custom fields.
 STANDARD_LOG_RECORD_FIELDS = (
     set(logging.makeLogRecord({}).__dict__)
     | {"message", "asctime"}
@@ -34,7 +26,6 @@ class JsonFormatter(logging.Formatter):
 
     def format(self, record):
 
-        # Basic information available in every log record.
         log_data = {
             "timestamp": datetime.fromtimestamp(
                 record.created,
@@ -60,60 +51,83 @@ class JsonFormatter(logging.Formatter):
                 record.exc_info
             )
 
-        # Convert the dictionary into a JSON string.
         return json.dumps(
             log_data,
             ensure_ascii=False,
-            default=str
+            default=str,
         )
+
+
+def _has_handler_role(logger, role):
+    """
+    Check whether this logger already has a handler for a given role.
+    """
+
+    return any(
+        getattr(handler, "_etl_handler_role", None) == role
+        for handler in logger.handlers
+    )
 
 
 def get_logger(name="etl_pipeline"):
+    """
+    Configure and return the application logger.
+
+    Required handlers are added individually, so unrelated handlers
+    do not prevent the logging system from being configured.
+    """
+
+    # Create directories only when logging is initialized.
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+    JSON_LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     logger = logging.getLogger(name)
-
-    # Set the minimum logging level.
     logger.setLevel(logging.INFO)
+    logger.propagate = False
 
-    # Prevent duplicate handlers.
-    if not logger.handlers:
+    text_formatter = logging.Formatter(
+        "%(asctime)s | %(levelname)s | "
+        "%(name)s | %(message)s"
+    )
 
-        # Existing readable text format.
-        text_formatter = logging.Formatter(
-            "%(asctime)s | %(levelname)s | "
-            "%(name)s | %(message)s"
-        )
+    json_formatter = JsonFormatter()
 
-        # New JSON format.
-        json_formatter = JsonFormatter()
+    # Readable text file handler.
+    if not _has_handler_role(logger, "text_file"):
 
-        # Save readable logs to the existing file.
         file_handler = logging.FileHandler(
             LOG_FILE,
-            encoding="utf-8"
+            encoding="utf-8",
         )
 
-        # Display readable logs in the terminal.
+        file_handler.setFormatter(text_formatter)
+        file_handler._etl_handler_role = "text_file"
+
+        logger.addHandler(file_handler)
+
+    # Console handler.
+    if not _has_handler_role(logger, "console"):
+
         console_handler = logging.StreamHandler()
 
-        # Save structured logs to a separate JSONL file.
+        console_handler.setFormatter(text_formatter)
+        console_handler._etl_handler_role = "console"
+
+        logger.addHandler(console_handler)
+
+    # Structured JSONL file handler.
+    if not _has_handler_role(logger, "json_file"):
+
         json_file_handler = logging.FileHandler(
             JSON_LOG_FILE,
-            encoding="utf-8"
+            encoding="utf-8",
         )
 
-        # Apply the correct formatter to each handler.
-        file_handler.setFormatter(text_formatter)
-        console_handler.setFormatter(text_formatter)
         json_file_handler.setFormatter(json_formatter)
+        json_file_handler._etl_handler_role = "json_file"
 
-        # Attach all three handlers to the logger.
-        logger.addHandler(file_handler)
-        logger.addHandler(console_handler)
         logger.addHandler(json_file_handler)
-
-    # Prevent messages from propagating to the root logger.
-    logger.propagate = False
 
     return logger
 
@@ -126,20 +140,20 @@ if __name__ == "__main__":
         "Logging system initialized successfully.",
         extra={
             "event": "logging_initialized",
-            "component": "logger_config"
-        }
+            "component": "logger_config",
+        },
     )
 
     logger.warning(
         "This is a sample warning.",
         extra={
-            "event": "sample_warning"
-        }
+            "event": "sample_warning",
+        },
     )
 
     logger.error(
         "This is a sample error.",
         extra={
-            "event": "sample_error"
-        }
+            "event": "sample_error",
+        },
     )

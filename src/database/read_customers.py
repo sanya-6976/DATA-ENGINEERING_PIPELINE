@@ -3,26 +3,27 @@ from sqlalchemy import text
 from src.database.connection import get_engine
 
 
-# Create the database engine using centralized settings.
-engine = get_engine()
+def read_customers() -> None:
+    """Read all customers in ascending customer ID order."""
 
-try:
-    # Open a database connection.
-    with engine.connect() as connection:
+    engine = get_engine()
 
-        # Fetch all customers in ascending ID order.
-        result = connection.execute(
-            text("""
-                SELECT customer_id, customer_name, city, signup_source
-                FROM customers
-                ORDER BY customer_id;
-            """)
-        )
+    try:
+        with engine.connect() as connection:
+            result = connection.execute(
+                text("""
+                    SELECT customer_id, customer_name, city, signup_source
+                    FROM customers
+                    ORDER BY customer_id;
+                """)
+            )
 
-        # Print each database row as a dictionary.
-        for customer in result.mappings():
-            print(dict(customer))
+            for customer in result.mappings():
+                print(dict(customer))
 
-finally:
-    # Release database connection pool resources.
-    engine.dispose()
+    finally:
+        engine.dispose()
+
+
+if __name__ == "__main__":
+    read_customers()

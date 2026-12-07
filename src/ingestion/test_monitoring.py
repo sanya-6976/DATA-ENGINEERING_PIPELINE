@@ -139,3 +139,99 @@ def test_pipeline_health_supports_custom_thresholds():
     assert result["rejection_rate_percent"] == 15.0
     assert len(result["alerts"]) == 1
     assert "High rejection rate detected" in result["alerts"][0]
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    "records_extracted, valid_records, rejected_records, inserted_records",
+    [
+        (-1, 0, 0, 0),
+        (10, -1, 11, 0),
+        (10, 11, -1, 0),
+        (10, 5, 5, -1),
+        (10, 6, 5, 6),
+        (10, 4, 5, 4),
+        (True, 1, 0, 1),
+    ],
+)
+def test_pipeline_health_rejects_invalid_record_counts(
+    records_extracted,
+    valid_records,
+    rejected_records,
+    inserted_records,
+):
+    with pytest.raises(ValueError):
+        monitor_pipeline_health(
+            records_extracted=records_extracted,
+            valid_records=valid_records,
+            rejected_records=rejected_records,
+            inserted_records=inserted_records,
+            total_execution_time_seconds=10,
+        )
+@pytest.mark.parametrize(
+    "execution_time",
+    [
+        -1,
+        True,
+        "10",
+        float("nan"),
+        float("inf"),
+    ],
+)
+def test_pipeline_health_rejects_invalid_execution_time(
+    execution_time,
+):
+    with pytest.raises(ValueError):
+        monitor_pipeline_health(
+            records_extracted=10,
+            valid_records=8,
+            rejected_records=2,
+            inserted_records=8,
+            total_execution_time_seconds=execution_time,
+        )
+
+@pytest.mark.parametrize(
+    "parameter_name, parameter_value",
+    [
+        ("rejection_warning_percent", -1),
+        ("rejection_warning_percent", 101),
+        ("rejection_warning_percent", True),
+        ("rejection_warning_percent", float("nan")),
+        ("rejection_warning_percent", float("inf")),
+        ("rejection_error_percent", -1),
+        ("rejection_error_percent", 101),
+        ("rejection_error_percent", True),
+        ("rejection_error_percent", float("nan")),
+        ("rejection_error_percent", float("inf")),
+        ("execution_warning_seconds", -1),
+        ("execution_warning_seconds", True),
+        ("execution_warning_seconds", float("nan")),
+        ("execution_warning_seconds", float("inf")),
+    ],
+)
+def test_pipeline_health_rejects_invalid_thresholds(
+    parameter_name,
+    parameter_value,
+):
+    with pytest.raises(ValueError):
+        monitor_pipeline_health(
+            records_extracted=10,
+            valid_records=8,
+            rejected_records=2,
+            inserted_records=8,
+            total_execution_time_seconds=10,
+            **{parameter_name: parameter_value},
+        )
+
+def test_pipeline_health_rejects_warning_threshold_above_error_threshold():
+    with pytest.raises(ValueError):
+        monitor_pipeline_health(
+            records_extracted=10,
+            valid_records=8,
+            rejected_records=2,
+            inserted_records=8,
+            total_execution_time_seconds=10,
+            rejection_warning_percent=60,
+            rejection_error_percent=50,
+        )

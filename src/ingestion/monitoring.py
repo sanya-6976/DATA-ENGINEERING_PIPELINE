@@ -1,4 +1,4 @@
-
+import math
 from src.ingestion.logger_config import get_logger
 
 
@@ -26,9 +26,78 @@ def monitor_pipeline_health(
         dict: Monitoring results and generated alerts.
     """
 
+       # Validate pipeline record counts.
+    record_counts = {
+        "records_extracted": records_extracted,
+        "valid_records": valid_records,
+        "rejected_records": rejected_records,
+        "inserted_records": inserted_records,
+    }
+
+    for name, count in record_counts.items():
+        if isinstance(count, bool) or not isinstance(count, int):
+            raise ValueError(
+                f"{name} must be a non-negative integer."
+            )
+
+        if count < 0:
+            raise ValueError(
+                f"{name} must be a non-negative integer."
+            )
+
+    if valid_records + rejected_records != records_extracted:
+        raise ValueError(
+            "valid_records and rejected_records must sum "
+            "to records_extracted."
+        )
+
+    if inserted_records > valid_records:
+        raise ValueError(
+            "inserted_records cannot exceed valid_records."
+        )
+
+        # Validate execution time and monitoring thresholds.
+    numeric_values = {
+        "total_execution_time_seconds": total_execution_time_seconds,
+        "rejection_warning_percent": rejection_warning_percent,
+        "rejection_error_percent": rejection_error_percent,
+        "execution_warning_seconds": execution_warning_seconds,
+    }
+
+    for name, value in numeric_values.items():
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(
+                f"{name} must be a finite, non-negative number."
+            )
+
+        try:
+            is_finite = math.isfinite(value)
+        except (OverflowError, TypeError):
+            is_finite = False
+
+        if not is_finite or value < 0:
+            raise ValueError(
+                f"{name} must be a finite, non-negative number."
+            )
+
+    if not 0 <= rejection_warning_percent <= 100:
+        raise ValueError(
+            "rejection_warning_percent must be between 0 and 100."
+        )
+
+    if not 0 <= rejection_error_percent <= 100:
+        raise ValueError(
+            "rejection_error_percent must be between 0 and 100."
+        )
+
+    if rejection_warning_percent > rejection_error_percent:
+        raise ValueError(
+            "rejection_warning_percent cannot exceed "
+            "rejection_error_percent."
+        )
+
     # Reuse the existing ETL logger.
     logger = get_logger()
-
     # Store all monitoring findings.
     monitoring_results = {
         "status": "HEALTHY",
@@ -159,6 +228,67 @@ def monitor_pipeline_health(
 
 def monitor_data_quality(records, rejected_records,rejection_warning_percent=DEFAULT_REJECTION_WARNING_PERCENT,
     rejection_error_percent=DEFAULT_REJECTION_ERROR_PERCENT,run_id=None):
+
+
+    # Validate the input collections.
+    if not isinstance(records, (list, tuple)):
+        raise ValueError("records must be a list or tuple.")
+
+    if not isinstance(rejected_records, (list, tuple)):
+        raise ValueError("rejected_records must be a list or tuple.")
+
+    # Every record must be a dictionary.
+    if not all(isinstance(record, dict) for record in records):
+        raise ValueError("Every record must be a dictionary.")
+
+    if not all(isinstance(record, dict) for record in rejected_records):
+        raise ValueError("Every rejected record must be a dictionary.")
+
+    # Rejected records cannot exceed the total extracted records.
+    if len(rejected_records) > len(records):
+        raise ValueError(
+            "Rejected records cannot exceed total records."
+        )
+
+    # Validate the error collection and its individual messages.
+    for item in rejected_records:
+        errors = item.get("errors", [])
+
+        if not isinstance(errors, (list, tuple)):
+            raise ValueError(
+                "Validation errors must be a list or tuple."
+            )
+
+        if not all(isinstance(error, str) for error in errors):
+            raise ValueError(
+                "Every validation error must be a string."
+            )
+
+    # Validate rejection thresholds.
+    thresholds = {
+        "rejection_warning_percent": rejection_warning_percent,
+        "rejection_error_percent": rejection_error_percent,
+    }
+
+    for name, value in thresholds.items():
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"{name} must be a finite number.")
+
+        try:
+            is_finite = math.isfinite(value)
+        except (OverflowError, TypeError):
+            is_finite = False
+
+        if not is_finite or not 0 <= value <= 100:
+            raise ValueError(
+                f"{name} must be between 0 and 100."
+            )
+
+    if rejection_warning_percent > rejection_error_percent:
+        raise ValueError(
+            "Warning threshold cannot exceed error threshold."
+        )
+
     """
     Calculate field-level data quality metrics.
 

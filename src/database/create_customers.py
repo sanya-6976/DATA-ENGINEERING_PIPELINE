@@ -1,24 +1,32 @@
-
-from sqlalchemy import  text
+from sqlalchemy import text
 
 from src.database.connection import get_engine
 
-engine = get_engine()
 
-create_table_query = text("""
+def create_customers_table() -> None:
+    """Create the customers table if it does not already exist."""
 
-CREATE TABLE IF NOT EXISTS customers (
-customer_id INTEGER PRIMARY KEY , 
-customer_name VARCHAR(100) NOT NULL , 
-city VARCHAR(100) , 
-signup_source VARCHAR(50),
-email VARCHAR(255)
-);
-""")
+    engine = get_engine()
 
-with engine.begin() as connection:
-    connection.execute(create_table_query)
+    create_table_query = text("""
+        CREATE TABLE IF NOT EXISTS customers (
+            customer_id INTEGER PRIMARY KEY,
+            customer_name VARCHAR(100) NOT NULL,
+            city VARCHAR(100),
+            signup_source VARCHAR(50),
+            email VARCHAR(255)
+        );
+    """)
 
-print("Customer table created successfully")
+    try:
+        with engine.begin() as connection:
+            connection.execute(create_table_query)
 
-engine.dispose()
+        print("Customer table created successfully")
+
+    finally:
+        engine.dispose()
+
+
+if __name__ == "__main__":
+    create_customers_table()
