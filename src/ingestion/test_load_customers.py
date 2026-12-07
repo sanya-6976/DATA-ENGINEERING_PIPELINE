@@ -57,10 +57,7 @@ def test_complete_etl_pipeline_with_duplicate_records(
     monkeypatch.setattr(pipeline, "CSV_PATH", input_file)
     monkeypatch.setattr(extract_csv, "CSV_PATH", input_file)
 
-    rejected_file = tmp_path / "rejected_customers.csv"
-
     monkeypatch.setattr(save_rejected, "REJECTED_DIR", tmp_path)
-    monkeypatch.setattr(save_rejected, "REJECTED_FILE", rejected_file)
 
     engine = MagicMock()
     connection = MagicMock()
@@ -79,9 +76,10 @@ def test_complete_etl_pipeline_with_duplicate_records(
     assert len(executed_records) == 1
     assert executed_records[0]["customer_id"] == 502
 
-    assert rejected_file.exists()
+    rejected_files = list(tmp_path.glob("rejected_customers_ETL-*.csv"))
+    assert len(rejected_files) == 1
 
-    with rejected_file.open("r", newline="", encoding="utf-8") as file:
+    with rejected_files[0].open("r", newline="", encoding="utf-8") as file:
         rejected_rows = list(csv.DictReader(file))
 
     assert len(rejected_rows) == 2
@@ -127,10 +125,7 @@ def test_pipeline_skips_database_when_all_records_are_rejected(
     monkeypatch.setattr(pipeline, "CSV_PATH", input_file)
     monkeypatch.setattr(extract_csv, "CSV_PATH", input_file)
 
-    rejected_file = tmp_path / "rejected_customers.csv"
-
     monkeypatch.setattr(save_rejected, "REJECTED_DIR", tmp_path)
-    monkeypatch.setattr(save_rejected, "REJECTED_FILE", rejected_file)
 
     mock_get_engine = MagicMock()
     monkeypatch.setattr(pipeline, "get_engine", mock_get_engine)
@@ -139,9 +134,10 @@ def test_pipeline_skips_database_when_all_records_are_rejected(
 
     mock_get_engine.assert_not_called()
 
-    assert rejected_file.exists()
+    rejected_files = list(tmp_path.glob("rejected_customers_ETL-*.csv"))
+    assert len(rejected_files) == 1
 
-    with rejected_file.open("r", newline="", encoding="utf-8") as file:
+    with rejected_files[0].open("r", newline="", encoding="utf-8") as file:
         rejected_rows = list(csv.DictReader(file))
 
     assert len(rejected_rows) == 2
@@ -213,9 +209,7 @@ def test_pipeline_retries_after_temporary_database_failure(
     monkeypatch.setattr(pipeline, "CSV_PATH", input_file)
     monkeypatch.setattr(extract_csv, "CSV_PATH", input_file)
 
-    rejected_file = tmp_path / "rejected_customers.csv"
     monkeypatch.setattr(save_rejected, "REJECTED_DIR", tmp_path)
-    monkeypatch.setattr(save_rejected, "REJECTED_FILE", rejected_file)
 
     engine = MagicMock()
     connection = MagicMock()
@@ -233,6 +227,86 @@ def test_pipeline_retries_after_temporary_database_failure(
 
     assert connection.execute.call_count == 2
     assert mock_sleep.call_args_list == [call(1)]
+
+    engine.dispose.assert_called_once()
+
+
+def test_database_failure_logs_failed_status_not_loading_success(monkeypatch):
+    engine = MagicMock()
+    connection = MagicMock()
+    engine.begin.return_value.__enter__.return_value = connection
+    engine.dispose.side_effect = RuntimeError("Disposal failed")
+    connection.execute.side_effect = IntegrityError(
+        "INSERT",
+        {},
+        Exception("Constraint violation"),
+    )
+    mock_logger = MagicMock()
+
+    monkeypatch.setattr(pipeline, "validate_csv_schema", lambda _: None)
+    monkeypatch.setattr(pipeline, "extract_customers", lambda: [{"customer_id": 1}])
+    monkeypatch.setattr(
+        pipeline,
+        "validate_customers",
+        lambda records: (records, []),
+    )
+    monkeypatch.setattr(pipeline, "save_rejected_records", lambda *args: None)
+    monkeypatch.setattr(pipeline, "get_engine", lambda: engine)
+    monkeypatch.setattr(pipeline, "logger", mock_logger)
+
+    with pytest.raises(IntegrityError):
+        pipeline.load_customers()
+
+    events = [
+        call.kwargs.get("extra", {}).get("event")
+        for call in mock_logger.info.call_args_list
+    ]
+    assert "database_loading_completed" not in events
+
+    failure = mock_logger.exception.call_args.kwargs["extra"]
+    assert failure["event"] == "pipeline_failed"
+    assert failure["failure_stage"] == "database_loading"
+    assert failure["status"] == "FAILED"
+    engine.dispose.assert_called_once()
+    assert any(
+        call.kwargs.get("extra", {}).get("event")
+        == "database_engine_disposal_failed"
+        for call in mock_logger.exception.call_args_list
+    )
+
+
+def test_engine_disposal_failure_is_surfaced(monkeypatch):
+    engine = MagicMock()
+    connection = MagicMock()
+    engine.begin.return_value.__enter__.return_value = connection
+    connection.execute.return_value.rowcount = 1
+    engine.dispose.side_effect = RuntimeError("Disposal failed")
+    mock_logger = MagicMock()
+
+    monkeypatch.setattr(pipeline, "logger", mock_logger)
+    monkeypatch.setattr(pipeline, "validate_csv_schema", lambda _: None)
+    monkeypatch.setattr(pipeline, "extract_customers", lambda: [{"customer_id": 1}])
+    monkeypatch.setattr(
+        pipeline,
+        "validate_customers",
+        lambda records: (records, []),
+    )
+    monkeypatch.setattr(pipeline, "save_rejected_records", lambda *args: None)
+    monkeypatch.setattr(pipeline, "get_engine", lambda: engine)
+
+    with pytest.raises(RuntimeError, match="Disposal failed"):
+        pipeline.load_customers()
+
+    events = [
+        call.kwargs.get("extra", {}).get("event")
+        for call in mock_logger.info.call_args_list
+    ]
+    assert "database_transaction_committed" in events
+    assert "database_loading_completed" not in events
+    assert any(
+        call.kwargs.get("extra", {}).get("event") == "pipeline_failed"
+        for call in mock_logger.exception.call_args_list
+    )
 
     engine.dispose.assert_called_once()
 

@@ -407,10 +407,11 @@ When executed through Docker Compose, this directory is mounted
 read-only inside the ETL container.
 Rejected records
 Invalid records are stored in:
-data/rejected/rejected_customers.csv
-The rejected-record output is mounted from the host so it remains
-available after the ETL container exits. A subsequent ETL execution can
-overwrite this rejected-record CSV.
+data/rejected/rejected_customers_<run_id>.csv
+Each run writes to a separate report. The report is staged in the same
+directory and published atomically, and an existing report is never
+overwritten. The rejected-record output is mounted from the host so it
+remains available after the ETL container exits.
 Logging output
 The pipeline maintains:
 logs/etl_pipeline.log
@@ -547,6 +548,7 @@ The pipeline tracks:
 - Number of rejected records.
 - Database loading results.
 - Retry attempts.
+- Retry attempt counts, delay, failure category, and run ID.
 - Failure stages and classifications.
 - Execution duration.
 - Rejection rates.

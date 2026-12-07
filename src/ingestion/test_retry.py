@@ -85,6 +85,55 @@ def test_retry_does_not_retry_unexpected_exceptions():
     assert operation.call_count == 1
     mock_sleep.assert_not_called()
 
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"max_attempts": 0},
+        {"max_attempts": True},
+        {"base_delay": -1},
+        {"base_delay": float("nan")},
+        {"base_delay": float("inf")},
+        {"base_delay": 10**1000},
+        {"operation": None},
+    ],
+)
+def test_retry_rejects_invalid_configuration(kwargs):
+    options = {
+        "operation": Mock(return_value="SUCCESS"),
+        "max_attempts": 3,
+        "base_delay": 0,
+    }
+    options.update(kwargs)
+
+    with pytest.raises(ValueError):
+        execute_with_retry(**options)
+
+
+def test_retry_logs_run_id_and_attempt_metadata(monkeypatch):
+    mock_logger = Mock()
+    monkeypatch.setattr("src.ingestion.retry.logger", mock_logger)
+    operation = Mock(
+        side_effect=[
+            OperationalError("SELECT 1", {}, Exception("Temporary failure")),
+            "SUCCESS",
+        ]
+    )
+
+    with patch("src.ingestion.retry.time.sleep"):
+        assert execute_with_retry(
+            operation,
+            base_delay=0,
+            run_id="ETL-TEST-123",
+        ) == "SUCCESS"
+
+    retry_extra = mock_logger.warning.call_args.kwargs["extra"]
+    assert retry_extra["event"] == "database_operation_retry"
+    assert retry_extra["attempt"] == 1
+    assert retry_extra["max_attempts"] == 3
+    assert retry_extra["run_id"] == "ETL-TEST-123"
+
+
 def test_retry_exhaustion_logs_error_without_traceback():
 
     captured_records = []

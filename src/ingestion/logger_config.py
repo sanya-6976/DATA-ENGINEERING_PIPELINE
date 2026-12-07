@@ -1,5 +1,7 @@
 import json
 import logging
+from datetime import datetime, timezone
+
 from src.config import settings
 
 
@@ -34,10 +36,10 @@ class JsonFormatter(logging.Formatter):
 
         # Basic information available in every log record.
         log_data = {
-            "timestamp": self.formatTime(
-                record,
-                "%Y-%m-%dT%H:%M:%S"
-            ),
+            "timestamp": datetime.fromtimestamp(
+                record.created,
+                tz=timezone.utc,
+            ).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
             "level": record.levelname,
             "logger": record.name,
             "message": record.getMessage(),

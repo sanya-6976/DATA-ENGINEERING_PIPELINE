@@ -3,6 +3,7 @@ import io
 import pytest
 import json
 import logging
+from datetime import datetime
 
 from sqlalchemy.exc import (
     IntegrityError,
@@ -138,6 +139,9 @@ def test_pipeline_failure_event_json_logging():
     log_data = json.loads(log_stream.getvalue())
 
     # Verify all important structured logging fields.
+    assert datetime.fromisoformat(
+        log_data["timestamp"].replace("Z", "+00:00")
+    ).utcoffset().total_seconds() == 0
     assert log_data["event"] == "pipeline_failed"
     assert log_data["run_id"] == "ETL-TEST-123456"
     assert log_data["failure_stage"] == "schema_validation"

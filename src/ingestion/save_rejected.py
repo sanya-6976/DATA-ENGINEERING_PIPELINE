@@ -1,8 +1,15 @@
 import csv
+import os
+import re
+import tempfile
+import uuid
+
+from pathlib import Path
+
 from src.config import settings
 
+
 REJECTED_DIR = settings.REJECTED_DIR
-REJECTED_FILE = REJECTED_DIR / "rejected_customers.csv"
 
 FIELDNAMES = [
     "row",
@@ -15,43 +22,81 @@ FIELDNAMES = [
 ]
 
 
-def save_rejected_records(rejected_records):
+def save_rejected_records(rejected_records, run_id=None):
+    """
+    Save rejected records to a unique CSV report.
+
+    Each execution gets its own report, preventing previous
+    rejection reports from being overwritten.
+    """
+
+    rejected_records = list(rejected_records)
     if not rejected_records:
         print("No rejected records to save.")
-        return
+        return None
 
-    # Create the rejected directory if it doesn't exist.
+    if run_id is None:
+        run_id = f"MANUAL-{uuid.uuid4().hex[:12]}"
+
+    if not isinstance(run_id, str) or not re.fullmatch(
+        r"[A-Za-z0-9_-]+", run_id
+    ):
+        raise ValueError("Invalid run_id.")
+
     REJECTED_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Write rejected records to CSV.
-    with REJECTED_FILE.open(
-        mode="w",
-        newline="",
-        encoding="utf-8",
-    ) as file:
+    rejected_file = (
+        REJECTED_DIR / f"rejected_customers_{run_id}.csv"
+    )
 
-        writer = csv.DictWriter(
-            file,
-            fieldnames=FIELDNAMES,
-        )
+    temporary_file = None
 
-        writer.writeheader()
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            newline="",
+            encoding="utf-8",
+            dir=REJECTED_DIR,
+            prefix=".rejected_",
+            suffix=".tmp",
+            delete=False,
+        ) as file:
 
-        for item in rejected_records:
-            record = item["record"]
+            temporary_file = Path(file.name)
 
-            writer.writerow({
-                "row": item["row"],
-                "customer_id": record.get("customer_id", ""),
-                "customer_name": record.get("customer_name", ""),
-                "city": record.get("city", ""),
-                "signup_source": record.get("signup_source", ""),
-                "email": record.get("email", ""),
-                "errors": "; ".join(item["errors"]),
-            })
+            writer = csv.DictWriter(
+                file,
+                fieldnames=FIELDNAMES,
+            )
+
+            writer.writeheader()
+
+            for item in rejected_records:
+                record = item["record"]
+
+                writer.writerow({
+                    "row": item["row"],
+                    "customer_id": record.get("customer_id", ""),
+                    "customer_name": record.get("customer_name", ""),
+                    "city": record.get("city", ""),
+                    "signup_source": record.get("signup_source", ""),
+                    "email": record.get("email", ""),
+                    "errors": "; ".join(item["errors"]),
+                })
+
+            file.flush()
+            os.fsync(file.fileno())
+
+        os.link(temporary_file, rejected_file)
+
+    finally:
+        if temporary_file is not None:
+            temporary_file.unlink(missing_ok=True)
 
     print(f"Rejected records saved: {len(rejected_records)}")
-    print(f"Output file: {REJECTED_FILE}")
+    print(f"Output file: {rejected_file}")
+
+    return rejected_file
 
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+row,customer_id,customer_name,city,signup_source,email,errors
+2,1001,Aarav Sharma,Delhi,Website,aarav.sharma@example.com,Duplicate customer_id: 1001
+92,1091,,Delhi,Website,test1@example.com,Customer name is empty
+93,1092,Test User,,Referral,test2@example.com,City is empty
+94,1093,Test User,Pune,,test3@example.com,Signup source is empty
+95,not-a-number,Test User,Mumbai,Website,test4@example.com,Invalid customer_id
+96,0,Test User,Delhi,Website,test5@example.com,customer_id must be positive
+97,-5,Test User,Noida,Referral,test6@example.com,customer_id must be positive
+98,1001,Duplicate User,Jaipur,Website,duplicate@example.com,Duplicate customer_id: 1001
+99,1098,   ,Delhi,Website,test8@example.com,Customer name is empty
+100,1099,Test User,  ,Referral,test9@example.com,City is empty
+101,1100,Test User,Pune,   ,test10@example.com,Signup source is empty

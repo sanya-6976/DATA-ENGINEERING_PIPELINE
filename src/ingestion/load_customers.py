@@ -1,4 +1,5 @@
 import csv
+import sys
 import time
 import uuid
 from datetime import datetime, timezone
@@ -161,7 +162,7 @@ def load_customers():
         failure_stage = "rejected_record_saving"
         rejection_start = time.perf_counter()
 
-        save_rejected_records(rejected_records)
+        save_rejected_records(rejected_records, run_id)
 
         rejection_time = time.perf_counter() - rejection_start
 
@@ -199,7 +200,18 @@ def load_customers():
                 inserted_count = execute_with_retry(
                     operation=insert_records,
                     max_attempts=3,
-                    base_delay=1
+                    base_delay=1,
+                    run_id=run_id,
+                )
+
+                logger.info(
+                    "Database transaction committed successfully.",
+                    extra={
+                        "event": "database_transaction_committed",
+                        "run_id": run_id,
+                        "valid_records": len(valid_records),
+                        "inserted_records": inserted_count,
+                    }
                 )
 
             except OperationalError:
@@ -234,28 +246,40 @@ def load_customers():
 
             finally:
                 if engine is not None:
-                    engine.dispose()
-
-                    logger.info(
-                        "Database engine disposed.",
-                        extra={
-                            "event": "database_engine_disposed",
-                            "run_id": run_id
-                        }
-                    )
+                    active_error = sys.exc_info()[0] is not None
+                    try:
+                        engine.dispose()
+                    except Exception:
+                        logger.exception(
+                            "Database engine disposal failed.",
+                            extra={
+                                "event": "database_engine_disposal_failed",
+                                "run_id": run_id
+                            }
+                        )
+                        if not active_error:
+                            raise
+                    else:
+                        logger.info(
+                            "Database engine disposed.",
+                            extra={
+                                "event": "database_engine_disposed",
+                                "run_id": run_id
+                            }
+                        )
 
                 loading_time = time.perf_counter() - loading_start
 
-                logger.info(
-                    "Database loading stage completed.",
-                    extra={
-                        "event": "database_loading_completed",
-                        "run_id": run_id,
-                        "valid_records": len(valid_records),
-                        "inserted_records": inserted_count,
-                        "execution_time_seconds": round(loading_time, 4)
-                    }
-                )
+            logger.info(
+                "Database loading stage completed.",
+                extra={
+                    "event": "database_loading_completed",
+                    "run_id": run_id,
+                    "valid_records": len(valid_records),
+                    "inserted_records": inserted_count,
+                    "execution_time_seconds": round(loading_time, 4)
+                }
+            )
 
         else:
             logger.info(
