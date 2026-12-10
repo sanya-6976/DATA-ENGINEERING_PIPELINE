@@ -401,6 +401,17 @@ def load_customers():
             }
         )
 
+        return {
+            "run_id": run_id,
+            "status": "SUCCESS",
+            "records_extracted": len(records),
+            "valid_records": len(valid_records),
+            "rejected_records": len(rejected_records),
+            "inserted_records": inserted_count,
+            "monitoring_status": monitoring_results["status"],
+            "alert_count": len(monitoring_results["alerts"]),
+        }
+
         
 
         

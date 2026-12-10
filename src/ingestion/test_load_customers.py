@@ -365,3 +365,104 @@ def test_database_transaction_rolls_back_after_integrity_error():
 
     finally:
         engine.dispose()
+
+
+def test_successful_pipeline_returns_structured_result(monkeypatch):
+    engine = MagicMock()
+    connection = MagicMock()
+
+    engine.begin.return_value.__enter__.return_value = connection
+    connection.execute.return_value.rowcount = 1
+
+    monkeypatch.setattr(pipeline, "validate_csv_schema", lambda _: None)
+    monkeypatch.setattr(
+        pipeline,
+        "extract_customers",
+        lambda: [{"customer_id": 901}],
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "validate_customers",
+        lambda records: (records, []),
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "save_rejected_records",
+        lambda *args: None,
+    )
+    monkeypatch.setattr(pipeline, "get_engine", lambda: engine)
+    monkeypatch.setattr(
+        pipeline,
+        "monitor_pipeline_health",
+        lambda **kwargs: {
+            "status": "HEALTHY",
+            "rejection_rate_percent": 0,
+            "alerts": [],
+        },
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "monitor_data_quality",
+        lambda **kwargs: {},
+    )
+
+    result = pipeline.load_customers()
+
+    assert result["status"] == "SUCCESS"
+    assert result["run_id"].startswith("ETL-")
+    assert result["records_extracted"] == 1
+    assert result["valid_records"] == 1
+    assert result["rejected_records"] == 0
+    assert result["inserted_records"] == 1
+    assert result["monitoring_status"] == "HEALTHY"
+    assert result["alert_count"] == 0
+
+    engine.dispose.assert_called_once()
+
+
+def test_all_rejected_pipeline_returns_structured_result(
+    monkeypatch,
+):
+    mock_get_engine = MagicMock()
+
+    monkeypatch.setattr(pipeline, "validate_csv_schema", lambda _: None)
+    monkeypatch.setattr(
+        pipeline,
+        "extract_customers",
+        lambda: [{"customer_id": 901}],
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "validate_customers",
+        lambda records: ([], records),
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "save_rejected_records",
+        lambda *args: None,
+    )
+    monkeypatch.setattr(pipeline, "get_engine", mock_get_engine)
+    monkeypatch.setattr(
+        pipeline,
+        "monitor_pipeline_health",
+        lambda **kwargs: {
+            "status": "HEALTHY",
+            "rejection_rate_percent": 100,
+            "alerts": [],
+        },
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "monitor_data_quality",
+        lambda **kwargs: {},
+    )
+
+    result = pipeline.load_customers()
+
+    assert result["status"] == "SUCCESS"
+    assert result["records_extracted"] == 1
+    assert result["valid_records"] == 0
+    assert result["rejected_records"] == 1
+    assert result["inserted_records"] == 0
+
+    mock_get_engine.assert_not_called()

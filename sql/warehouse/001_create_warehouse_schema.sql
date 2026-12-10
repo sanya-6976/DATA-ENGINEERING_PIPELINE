@@ -85,3 +85,4 @@ WHERE is_current = TRUE;
 
 
 COMMIT;
+Get-ChildItem .\src\warehouse
